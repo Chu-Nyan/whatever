@@ -1,0 +1,12 @@
+[
+  {
+    "ID": 1,
+    "Damage": 10.0,
+    "AttackSpeed": 1.0
+  },
+  {
+    "ID": 2,
+    "Damage": 7.0,
+    "AttackSpeed": 1.1
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "ID": 5,
+    "Defense": 2.0,
+    "MagicDefense": 1.0
+  },
+  {
+    "ID": 6,
+    "Defense": 3.0,
+    "MagicDefense": 2.0
+  },
+  {
+    "ID": 7,
+    "Defense": 1.0,
+    "MagicDefense": 1.0
+  },
+  {
+    "ID": 8,
+    "Defense": 2.0,
+    "MagicDefense": 1.0
+  },
+  {
+    "ID": 13,
+    "Defense": 1.0,
+    "MagicDefense": 1.0
+  }
+]

@@ -1,4 +1,6 @@
 using Chunity.Core;
+using Chunity.Utility;
+using System.Collections.Generic;
 using UnityEngine.U2D;
 using Whatever.Entities.Items;
 using Whatever.GameSystems.Stat;
@@ -8,28 +10,92 @@ namespace Whatever.Core
     public class ItemRepository
     {
         public readonly ItemDefinitionData[] ItemDefinition;
-        public readonly ConsumableDefinitionData[] ConsumableDefinition;
-        public readonly EquipmentDefinitionData[] EquipmentDefinition;
+        public readonly Dictionary<int, ConsumableDefinitionData> ConsumableDefinition;
+        public readonly Dictionary<int, EquipmentDefinitionData> EquipmentDefinition;
+        public readonly Dictionary<int, MaterialDefinitionData> MaterialDefinition;
 
         public ItemRepository()
         {
-            ItemDefinition = DataBase.ConvertToData<ItemBaseDto, ItemDefinitionData>("ItemBaseData", a => a.ToData());
-            ConsumableDefinition = DataBase.ConvertToData<ItemConsumableDto, ConsumableDefinitionData>("ItemConsumableData", a => a.ToData());
-            EquipmentDefinition = DataBase.ConvertToData<ItemEquipmentDto, EquipmentDefinitionData>("ItemEquipmentData", a => a.ToData());
+            ItemDefinition = LoadItemDef();
+            ConsumableDefinition = DataBase.DeserializeToDictionary<ItemConsumableDto, ConsumableDefinitionData>("ItemConsumableData", a => a.ToData());
+            EquipmentDefinition = LoadEuipment();
+            MaterialDefinition = LoadMaterial();
+        }
 
-            var equipmentStats = DataBase.ConvertToDictionary<ItemEquipmentStatsDto, StatModifier>("ItemEquipmentStatsData", a => a.ToData());
-            for (int i = 1; i < EquipmentDefinition.Length; i++)
-            {
-                var equipment = EquipmentDefinition[i];
-                equipment.StatModifiers = equipmentStats[equipment.ID];
-            }
-
+        private ItemDefinitionData[] LoadItemDef()
+        {
+            var def = DataBase.ConvertToData<ItemBaseDto, ItemDefinitionData>("ItemBaseData", a => a.ToData());
             var iconSprite = AssetManager.LoadAssetSync<SpriteAtlas>("ItemIcon");
-            for (int i = 1; i < ItemDefinition.Length; i++)
+            for (int i = 1; i < def.Length; i++)
             {
-                ItemDefinition[i].Icon = iconSprite.GetSprite($"Item_Icon_{ItemDefinition[i].ID:D3}");
+                def[i].Icon = iconSprite.GetSprite($"Item_Icon_{def[i].ID:D3}");
             }
 
+            return def;
+        }
+
+        private Dictionary<int, EquipmentDefinitionData> LoadEuipment()
+        {
+            var def = DataBase.DeserializeToDictionary<ItemEquipmentDto, EquipmentDefinitionData>("ItemEquipmentData", a => a.ToData());
+
+            var weapon = JsonHelper.DeserializeObject<ItemWeaponDto>("ItemWeaponData");
+            foreach (var item in weapon)
+            {
+                def[item.ID].DefaultStats = item.ToModifier();
+            }
+
+            var armor = JsonHelper.DeserializeObject<ItemWeaponDto>("ItemArmorData");
+            foreach (var item in armor)
+            {
+                def[item.ID].DefaultStats = item.ToModifier();
+            }
+
+            var stats = DataBase.ConvertToDictionary<ItemEquipmentStatsDto, StatModifier>("ItemEquipmentStatsData", a => a.ToData());
+            foreach (var item in stats)
+            {
+                def[item.Key].StatModifiers = item.Value;
+            }
+
+            return def;
+        }
+
+        private Dictionary<int, MaterialDefinitionData> LoadMaterial()
+        {
+            var def = DataBase.DeserializeToDictionary<ItemMaterialDto, MaterialDefinitionData>("ItemMaterialData", a => a.ToData());
+
+            var materialStats = JsonHelper.DeserializeObject<ItemMaterialStatsDto>("ItemMaterialStatsData");
+            var tempDic = new Dictionary<EquipmentCategory, List<StatModifier>>()
+            {
+                { EquipmentCategory.Weapon, new() },
+                { EquipmentCategory.Armor, new() }
+            };
+
+            var currentId = materialStats[0].ID;
+
+            foreach (var item in materialStats)
+            {
+                if (item.ID != currentId)
+                {
+                    currentId = item.ID;
+                    SaveEffect(item.ID);
+                    foreach (var kv in tempDic)
+                        kv.Value.Clear();
+                }
+
+                tempDic[item.TargetCategory].Add(item.ToStatModifier());
+            }
+            SaveEffect(materialStats[^1].ID);
+
+            return def;
+
+            void SaveEffect(int id)
+            {
+                def[id].Effects = new Dictionary<EquipmentCategory, StatModifier[]>
+                {
+                    { EquipmentCategory.Weapon, tempDic[EquipmentCategory.Weapon].Count > 0 ? tempDic[EquipmentCategory.Weapon].ToArray() : StatModifier.Empty },
+                    { EquipmentCategory.Armor, tempDic[EquipmentCategory.Armor].Count > 0 ? tempDic[EquipmentCategory.Armor].ToArray() : StatModifier.Empty }
+                };
+            }
         }
     }
 }

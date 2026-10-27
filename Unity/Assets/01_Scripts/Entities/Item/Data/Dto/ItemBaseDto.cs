@@ -11,6 +11,7 @@ namespace Whatever.Entities.Items
         public string NameKey;
         public string DescKey;
         public ItemCategory Category;
+        public int ModelID;
         // </auto-generated>
 
         public int Key => ID;

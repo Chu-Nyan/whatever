@@ -1,26 +1,93 @@
 [
   {
     "ID": 1,
-    "NameKey": "item.weapon.shortsword.name",
-    "DescKey": "item.weapon.shortsword.desc",
-    "Category": 0
+    "NameKey": "item.equipment.shortsword.name",
+    "DescKey": "item.equipment.shortsword.desc",
+    "Category": 0,
+    "ModelID": 1
   },
   {
     "ID": 2,
-    "NameKey": "item.weapon.ironsword.name",
-    "DescKey": "item.weapon.ironsword.desc",
-    "Category": 0
+    "NameKey": "item.equipment.ironsword.name",
+    "DescKey": "item.equipment.ironsword.desc",
+    "Category": 0,
+    "ModelID": 1
   },
   {
     "ID": 3,
     "NameKey": "item.postion.hp.name",
     "DescKey": "item.postion.hp.desc",
-    "Category": 1
+    "Category": 1,
+    "ModelID": 3
   },
   {
     "ID": 4,
     "NameKey": "item.scroll.fireball.name",
     "DescKey": "item.scroll.fireball.desc",
-    "Category": 1
+    "Category": 1,
+    "ModelID": 4
+  },
+  {
+    "ID": 5,
+    "NameKey": "item.equipment.cap.name",
+    "DescKey": "item.equipment.ironsword.desc",
+    "Category": 0,
+    "ModelID": 5
+  },
+  {
+    "ID": 6,
+    "NameKey": "item.equipment.shirt.name",
+    "DescKey": "item.equipment.shirt.desc",
+    "Category": 0,
+    "ModelID": 6
+  },
+  {
+    "ID": 7,
+    "NameKey": "item.equipment.bracelet.name",
+    "DescKey": "item.equipment.bracelet.desc",
+    "Category": 0,
+    "ModelID": 7
+  },
+  {
+    "ID": 8,
+    "NameKey": "item.equipment.sneakers.name",
+    "DescKey": "item.equipment.sneakers.desc",
+    "Category": 0,
+    "ModelID": 8
+  },
+  {
+    "ID": 9,
+    "NameKey": "item.steel.name",
+    "DescKey": "item.steel.desc",
+    "Category": 2,
+    "ModelID": 9
+  },
+  {
+    "ID": 10,
+    "NameKey": "item.plainleather.name",
+    "DescKey": "item.plainleather.desc",
+    "Category": 2,
+    "ModelID": 10
+  },
+  {
+    "ID": 11,
+    "NameKey": "item.cotton.name",
+    "DescKey": "item.cotton.desc",
+    "Category": 2,
+    "ModelID": 11
+  },
+  {
+    "ID": 12,
+    "NameKey": "item.trash.name",
+    "DescKey": "item.trash.desc",
+    "Category": 3,
+    "ModelID": 12
+  },
+  {
+    "ID": 13,
+    "NameKey": "item.equipment.pants.name",
+    "DescKey": "item.equipment.pants.desc",
+    "Category": 0,
+    "ModelID": 13
   }
 ]

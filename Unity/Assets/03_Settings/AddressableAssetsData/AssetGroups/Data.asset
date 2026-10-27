@@ -65,6 +65,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 653179fc11b90224c974aa9d9d4506c4
+    m_Address: ItemMaterialData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6a856ccf85d5dc3468b7fc093d53ec54
     m_Address: SkillEffectAreaData
     m_ReadOnly: 0
@@ -75,8 +80,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7fe940046ca2d9d42a7e2c140f6d6849
+    m_Address: ItemArmorData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f2c90e933d8c10469c01cbd5175d13d
     m_Address: SkillEffectData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0d2e0fc414249342841bc669d139869
+    m_Address: ItemMaterialStatsData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9d4ce5e23c1bd3459c098b521c02bdc
+    m_Address: ItemWeaponData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

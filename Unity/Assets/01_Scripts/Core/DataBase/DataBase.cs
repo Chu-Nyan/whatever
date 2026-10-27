@@ -108,5 +108,16 @@ namespace Whatever.Core
             return ConvertToDictionary(dtos, converter);
         }
 
+        public static Dictionary<int, K> DeserializeToDictionary<T, K>(string path, Func<T, K> converter) where T : IHasKey
+        {
+            var dtos = JsonHelper.DeserializeObject<T>(path);
+            var dic = new Dictionary<int, K>(dtos.Length);
+            for (int i = 0; i < dtos.Length; i++)
+            {
+                dic[dtos[i].Key] = converter(dtos[i]);
+            }
+
+            return dic;
+        }
     }
 }

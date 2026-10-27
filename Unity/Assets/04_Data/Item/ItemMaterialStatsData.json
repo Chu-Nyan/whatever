@@ -1,0 +1,58 @@
+[
+  {
+    "ID": 9,
+    "Target": 0,
+    "StatType": 6,
+    "ModifierType": 1,
+    "Value": 3
+  },
+  {
+    "ID": 9,
+    "Target": 0,
+    "StatType": 8,
+    "ModifierType": 0,
+    "Value": 3
+  },
+  {
+    "ID": 10,
+    "Target": 0,
+    "StatType": 6,
+    "ModifierType": 0,
+    "Value": 2
+  },
+  {
+    "ID": 10,
+    "Target": 0,
+    "StatType": 8,
+    "ModifierType": 0,
+    "Value": 1
+  },
+  {
+    "ID": 10,
+    "Target": 0,
+    "StatType": 9,
+    "ModifierType": 0,
+    "Value": 1
+  },
+  {
+    "ID": 11,
+    "Target": 0,
+    "StatType": 6,
+    "ModifierType": 0,
+    "Value": 1
+  },
+  {
+    "ID": 11,
+    "Target": 0,
+    "StatType": 7,
+    "ModifierType": 0,
+    "Value": 1
+  },
+  {
+    "ID": 11,
+    "Target": 0,
+    "StatType": 9,
+    "ModifierType": 0,
+    "Value": 2
+  }
+]

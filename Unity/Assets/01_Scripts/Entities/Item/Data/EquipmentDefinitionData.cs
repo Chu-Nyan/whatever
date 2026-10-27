@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Whatever.GameSystems.Stat;
 
 namespace Whatever.Entities.Items
@@ -5,7 +6,11 @@ namespace Whatever.Entities.Items
     public class EquipmentDefinitionData
     {
         public int ID;
-        public EquipmentType EquipmentType;
+        public EquipmentSlot Slot;
+        public StatModifier[] DefaultStats;
         public StatModifier[] StatModifiers;
+        public int SocketCount;
+
+        public KeyValuePair<MaterialType, int>[] CraftingMaterials;
     }
 }

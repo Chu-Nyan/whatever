@@ -107,7 +107,13 @@ namespace Whatever.Core
             //midifier.Stat = StatType.Health;
             //midifier.Value = 10;
             //Stats.ApplyModifier(midifier);
+            TempUIFacade();
 
+        }
+
+        private void TempUIFacade()
+        {
+            UIManager.Instance.GetUI<HudUI>().Show();
         }
     }
 

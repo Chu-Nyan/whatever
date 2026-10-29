@@ -23,6 +23,7 @@ namespace Chunity.Framework
             {
                 ui = AssetManager.InstantiateAssetSync<T>(string.Format(_pathFormat, type.Name));
                 _uiByID[type] = ui;
+                ui.Hide();
             }
 
             return (T)ui;

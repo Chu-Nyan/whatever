@@ -1,7 +1,11 @@
+using Chunity.Core;
+
 namespace Whatever.Entities.Items
 {
     public abstract class ItemBase
     {
+        public readonly int InstanceID;
+
         public readonly ItemDefinitionData Def;
         public ItemInstancedata Inst;
 
@@ -9,6 +13,7 @@ namespace Whatever.Entities.Items
         {
             Def = item;
             Inst = new();
+            InstanceID = IDGenerator.Next();
         }
 
         public abstract bool CanUse();

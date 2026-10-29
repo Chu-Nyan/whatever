@@ -56,8 +56,13 @@ namespace Whatever.GameSystems.Combat
                 if (provider is Projectile projectile == false)
                     throw new Exception();
 
-                _skillEffects.Add(SkillFactory.Instance.CreateEffects(projectile.ProjectileData, projectile.LogicStep));
+                AddEffect(projectile.CurrentEffect, projectile.data.EffectContext);
             }
+        }
+
+        public void AddEffect(IEffectData[] effect, EffectContext ctx)
+        {
+            _skillEffects.Add(SkillFactory.Instance.CreateEffects(effect, ctx));
         }
 
         public void OnNyanCollisionExit(INyanCollisionProvider provider)

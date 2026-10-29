@@ -16,14 +16,16 @@ namespace Whatever.Entities.Skill
         private MeshFilter _meshFilter;
         private NyanCollider _nyanCollider;
         private ProjectileData _data;
-        private int _logicStep;
+        private int _currentSequence;
         private float _timer;
 
         public event Action<Projectile> Destroyed;
 
         public NyanCollider Collider => _nyanCollider;
-        public ProjectileData ProjectileData => _data;
-        public int LogicStep => _logicStep;
+
+        public IEffectData[] CurrentEffect => _data.SkillData.SequenceData[_currentSequence].EffectDatas;
+        public ProjectileData data => _data;
+        public int LogicStep => _currentSequence;
 
         private void Awake()
         {
@@ -38,11 +40,11 @@ namespace Whatever.Entities.Skill
             var sequenceData = _data.SkillData.SequenceData;
             _timer += Time.deltaTime;
 
-            if (_timer > sequenceData[_logicStep].ActiveTime)
+            if (_timer > sequenceData[_currentSequence].ActiveTime)
             {
-                _logicStep++;
-                if (_logicStep < sequenceData.Length)
-                    ChangeShape(_logicStep);
+                _currentSequence++;
+                if (_currentSequence < sequenceData.Length)
+                    ChangeShape(_currentSequence);
                 else
                 {
                     SetActive(false);
@@ -50,7 +52,7 @@ namespace Whatever.Entities.Skill
                 }
             }
 
-            transform.position += sequenceData[_logicStep].Speed * Time.deltaTime * transform.forward;
+            transform.position += sequenceData[_currentSequence].Speed * Time.deltaTime * transform.forward;
             _nyanCollider.SetTransform(transform.position.ToVector2XZ(), transform.eulerAngles.y);
         }
 
@@ -65,11 +67,11 @@ namespace Whatever.Entities.Skill
 
         public void Setup(int instigatorID, SkillBaseData data, float dmg, int targetFactionMask, NyanLayerMask worldMask)
         {
-            _data.Setup(data, dmg, targetFactionMask, worldMask);
+            _data.Setup(data, new(dmg), targetFactionMask, worldMask);
             _nyanCollider.SetInstigatorID(instigatorID);
             _nyanCollider.SetLayer(_layer, _data.Mask);
-            _logicStep = 0;
-            ChangeShape(_logicStep);
+            _currentSequence = 0;
+            ChangeShape(_currentSequence);
             _nyanCollider.SetTransform(transform.position.ToVector2XZ(), transform.eulerAngles.y);
             _nyanCollider.SetActive(true);
         }

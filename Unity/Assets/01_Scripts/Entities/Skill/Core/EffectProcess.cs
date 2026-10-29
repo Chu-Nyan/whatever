@@ -6,7 +6,6 @@ namespace Whatever.Entities.Skill
 {
     public class EffectProcess
     {
-        private ProjectileData _data;
         private readonly List<ISkillEffect> _steps;
 
         private int _currentStepIndex;
@@ -17,11 +16,11 @@ namespace Whatever.Entities.Skill
             _steps = new();
         }
 
-        public void Setup(ProjectileData data, List<ISkillEffect> steps)
+        public void Setup(List<ISkillEffect> steps)
         {
             if (steps == null || steps.Count == 0)
-                throw new System.Exception($"Invalid steps\nSkill ID : {data.SkillData.ID}");
-            _data = data;
+                throw new System.Exception($"Invalid steps\nSkill ID : ");
+
             _steps.Clear();
             for (int i = 0; i < steps.Count; i++)
             {

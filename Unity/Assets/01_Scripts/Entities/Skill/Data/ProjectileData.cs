@@ -8,15 +8,24 @@ namespace Whatever.Entities.Skill
         public int TargetFactionMask;
         public NyanLayerMask Mask;
 
-        public float Damage;
+        public EffectContext EffectContext;
 
-        public void Setup(SkillBaseData data, float damage, int targetFactionMask, NyanLayerMask mask)
+        public void Setup(SkillBaseData data, EffectContext ctx, int targetFactionMask, NyanLayerMask mask)
         {
             SkillData = data;
-            Damage = damage;
-
+            EffectContext = ctx;
             TargetFactionMask = targetFactionMask;
             Mask = mask;
+        }
+    }
+
+    public struct EffectContext
+    {
+        public float Damage;
+
+        public EffectContext(float damage)
+        {
+            Damage = damage;
         }
     }
 }

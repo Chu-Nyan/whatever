@@ -7,9 +7,9 @@ namespace Whatever.Core
     {
         public readonly SkillBaseData[] Skills;
         public readonly int[][] SkillSet;
+        public readonly IEffectData[][] EffectData;
 
         private readonly SequenceData[][] _sequenceDatas;
-        private readonly IEffectData[][] _effectData;
         private readonly ShapeParam[][] _hitboxesData;
         private readonly EffectInstantData[] _instants;
         private readonly EffectDotData[] _dots;
@@ -24,8 +24,8 @@ namespace Whatever.Core
             _instants = DataBase.ConvertToData<SkillEffectInstantDto, EffectInstantData>("SkillEffectInstantData", a => a.ToData());
             _hitboxesData = DataBase.ConvertToArray<SkillHitboxDto, ShapeParam>("SkillHitboxData", a => a.ToData());
 
-            _effectData = DataBase.ConvertToArray<SkillEffectDto, IEffectData>("SkillEffectData", a => GetEffectData(a.EffectType, a.EffectID));
-            _sequenceDatas = DataBase.ConvertToArray<SkillSequenceDto, SequenceData>("SkillSequenceData", a => a.ToData(_hitboxesData[a.HitboxID], _effectData[a.EffectID]));
+            EffectData = DataBase.ConvertToArray<SkillEffectDto, IEffectData>("SkillEffectData", a => GetEffectData(a.EffectType, a.EffectID));
+            _sequenceDatas = DataBase.ConvertToArray<SkillSequenceDto, SequenceData>("SkillSequenceData", a => a.ToData(_hitboxesData[a.HitboxID], EffectData[a.EffectID]));
             Skills = DataBase.ConvertToData<SkillBaseDto, SkillBaseData>("SkillBaseData", a => a.ToData(_sequenceDatas[a.CollisionSequenceID]));
 
             SkillSet = DataBase.ConvertToArray<SkillSetDto, int>("SkillSetData", a => a.SkillID);

@@ -6,7 +6,7 @@ namespace Whatever.Entities.Skill
     public class EffectDot : ISkillEffect
     {
         private EffectDotData _data;
-        private ProjectileData _context;
+        private EffectContext _context;
         private bool _isDone;
         private float _remainInterval;
         private float _remainTick;
@@ -16,7 +16,7 @@ namespace Whatever.Entities.Skill
             get => _isDone;
         }
 
-        public void Setup(EffectDotData data, ProjectileData context)
+        public void Setup(EffectDotData data, EffectContext context)
         {
             _data = data;
             _context = context;

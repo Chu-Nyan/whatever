@@ -17,7 +17,7 @@ namespace Whatever.Entities.Skill
         private readonly ObjectPooling<Projectile> _objectPool;
 
         private readonly List<ISkillEffect> _effectBuffer = new();
-        private readonly Dictionary<EffectType, Func<ProjectileData, IEffectData, ISkillEffect>> _generateFuncByProcessType;
+        private readonly Dictionary<EffectType, Func<IEffectData, EffectContext, ISkillEffect>> _generateFuncByProcessType;
 
 
         public SkillFactory()
@@ -56,51 +56,46 @@ namespace Whatever.Entities.Skill
             return obj;
         }
 
-        public EffectProcess CreateEffects(ProjectileData data, int hitSequence)
+        public EffectProcess CreateEffects(IEffectData[] effectData, EffectContext ctx)
         {
-            var effectData = data.SkillData.SequenceData[hitSequence].EffectDatas;
             for (int i = 0; i < effectData.Length; i++)
             {
                 var type = effectData[i].Type;
-                _effectBuffer.Add(_generateFuncByProcessType[type].Invoke(data, effectData[i]));
+                _effectBuffer.Add(_generateFuncByProcessType[type].Invoke(effectData[i], ctx));
             }
 
             var effects = new EffectProcess();
-            effects.Setup(data, _effectBuffer);
-
+            effects.Setup(_effectBuffer);
             _effectBuffer.Clear();
+
             return effects;
         }
 
-        private ISkillEffect CreateStepInstant(ProjectileData data, IEffectData effectData)
+        private ISkillEffect CreateStepInstant(IEffectData effectData, EffectContext ctx)
         {
-            Debug.Assert(effectData is EffectInstantData, $"Skill ID : {data.SkillData.ID}");
             var step = new EffectInstant();
-            step.Setup((EffectInstantData)effectData, data);
+            step.Setup((EffectInstantData)effectData, ctx);
             return step;
         }
 
-        private ISkillEffect CreateStepDot(ProjectileData data, IEffectData effectData)
+        private ISkillEffect CreateStepDot(IEffectData effectData, EffectContext ctx)
         {
-            Debug.Assert(effectData is EffectDotData, $"Skill ID : {data.SkillData.ID}");
             var step = new EffectDot();
-            step.Setup((EffectDotData)effectData, data);
+            step.Setup((EffectDotData)effectData, ctx);
             return step;
         }
 
-        private ISkillEffect CreateStepArea(ProjectileData data, IEffectData effectData)
+        private ISkillEffect CreateStepArea(IEffectData effectData, EffectContext ctx)
         {
-            Debug.Assert(effectData is EffectAreaData, $"Skill ID : {data.SkillData.ID}");
             var step = new EffectArea();
-            step.Setup((EffectAreaData)effectData, data);
+            step.Setup((EffectAreaData)effectData, ctx);
             return step;
         }
 
-        private ISkillEffect CreateStepTimer(ProjectileData data, IEffectData effectData)
+        private ISkillEffect CreateStepTimer(IEffectData effectData, EffectContext ctx)
         {
-            Debug.Assert(effectData is EffectTimerData, $"Skill ID : {data.SkillData.ID}");
             var step = new EffectTimer();
-            step.Setup((EffectTimerData)effectData, data);
+            step.Setup((EffectTimerData)effectData, ctx);
             return step;
         }
     }

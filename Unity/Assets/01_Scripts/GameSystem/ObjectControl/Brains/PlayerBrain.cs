@@ -1,5 +1,6 @@
 using Chunity.Framework;
 using UnityEngine;
+using Whatever.Entities.Characters;
 
 namespace Whatever.ObjectControl
 {
@@ -120,8 +121,8 @@ namespace Whatever.ObjectControl
 
         private void UseItem(int itemSlot)
         {
-            var itemID = _quickSlot[QuickSlotLoadout.SlotType.Q + itemSlot];
-            _offenseReceiver.UseItem(itemID);
+            // TODO : 캐릭터 추상화
+            _offenseReceiver.Inventory.QuickSlot.TryUse(itemSlot, (Character)_offenseReceiver);
         }
 
         private void Dodge()

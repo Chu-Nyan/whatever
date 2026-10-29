@@ -16,9 +16,10 @@ namespace Whatever.Entities.Items
             return true;
         }
 
-        public override void Use()
+        public override bool TryUse(UseRequest request)
         {
             EquipmentInst.IsEquipped = !EquipmentInst.IsEquipped;
+            return true;
         }
     }
 }

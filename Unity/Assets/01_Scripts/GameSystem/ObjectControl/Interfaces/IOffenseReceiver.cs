@@ -13,6 +13,5 @@ namespace Whatever.ObjectControl
         public SkillBook SkillBook { get; }
         public CooldownSystem CooldownSys { get; }
         public void UseSkill(int skillID, Vector3 targetPoint);
-        public void UseItem(int itemID);
     }
 }

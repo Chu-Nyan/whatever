@@ -16,8 +16,9 @@ namespace Whatever.Entities.Items
             return true;
         }
 
-        public override void Use()
+        public override bool TryUse(UseRequest request)
         {
+            return true;
             // TODO : 1회 사용치 만큼 제거
         }
     }

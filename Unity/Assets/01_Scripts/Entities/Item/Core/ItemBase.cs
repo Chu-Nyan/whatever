@@ -17,7 +17,7 @@ namespace Whatever.Entities.Items
         }
 
         public abstract bool CanUse();
-        public abstract void Use();
+        public abstract bool TryUse(UseRequest request);
 
         public virtual bool CanRemove()
         {

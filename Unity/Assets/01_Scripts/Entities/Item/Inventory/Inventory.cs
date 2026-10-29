@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Whatever.Entities.Characters;
 
 namespace Whatever.Entities.Items
 {
@@ -35,6 +36,23 @@ namespace Whatever.Entities.Items
             }
 
             return false;
+        }
+
+        public bool TryUse(int slotIndex, Character user)
+        {
+            if (_list[slotIndex] == null)
+                return false;
+
+            return _list[slotIndex].TryUse(new(user, this, slotIndex));
+        }
+
+        public void ChangeItem(ItemBase item, int slotIndex)
+        {
+            if (_list[slotIndex] != null)
+                _indexByItem.Remove(_list[slotIndex]);
+
+            _indexByItem[item] = slotIndex;
+            _list[slotIndex] = item;
         }
 
         public bool TryGetItem(int itemID, out ItemBase item)

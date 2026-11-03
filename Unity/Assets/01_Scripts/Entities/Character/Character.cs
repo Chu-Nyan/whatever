@@ -8,6 +8,7 @@ using Whatever.Core;
 using Whatever.Entities.Items;
 using Whatever.GameSystems;
 using Whatever.GameSystems.Combat;
+using Whatever.GameSystems.EntityComponent;
 using Whatever.ObjectControl;
 
 namespace Whatever.Entities.Characters
@@ -23,6 +24,7 @@ namespace Whatever.Entities.Characters
         private CharacterState _state;
         private CharacterStateContext _stateContext;
         private CombatSystem _combatSystem;
+        private EquipmentSystem _equipmentSys;
         private CooldownSystem _cooldownSys;
 
         private CharacterData _data;
@@ -35,6 +37,7 @@ namespace Whatever.Entities.Characters
         public int ReceiverID => _instanceID;
         public CharacterData Data => _data;
         public CombatSystem CombatSystem => _combatSystem;
+        public EquipmentSystem EquipmentSys => _equipmentSys;
         public CooldownSystem CooldownSys => _cooldownSys;
         public SkillBook SkillBook => _skillBook;
         public QuickSlotInventory Inventory => _inventory;
@@ -48,8 +51,9 @@ namespace Whatever.Entities.Characters
             _nav.enabled = true;
             _stateContext = new();
             _state = new(_stateContext);
-            _cooldownSys = new();
             _combatSystem = new(_instanceID, BodyMask);
+            _equipmentSys = new();
+            _cooldownSys = new();
             _data = new();
             _skillBook = new();
 

@@ -13,6 +13,8 @@ namespace Whatever.Entities.Items
 
         public ItemBase[] List => _list;
         public int Count => _count;
+        public bool CanAdd => _count < _list.Length;
+        public bool CanAddSlot(int index) => _list[index] == null;
 
         public ItemBase this[int slotIndex] => _list[slotIndex];
 
@@ -24,18 +26,26 @@ namespace Whatever.Entities.Items
 
         public bool TryAdd(ItemBase item)
         {
+            if (CanAdd == false)
+                return false;
+
             for (int i = 0; i < _list.Length; i++)
             {
-                if (_list[i] != null)
-                    continue;
-
-                _list[i] = item;
-                _indexByItem.Add(item, i);
-                _count++;
-                return true;
+                if (CanAddSlot(i) == true)
+                {
+                    Force(item, i);
+                    break;
+                }
             }
 
-            return false;
+            return true;
+        }
+
+        public void Force(ItemBase item, int slotIndex)
+        {
+            _list[slotIndex] = item;
+            _indexByItem[item] = slotIndex;
+            _count++;
         }
 
         public bool TryUse(int slotIndex, Character user)
@@ -44,15 +54,6 @@ namespace Whatever.Entities.Items
                 return false;
 
             return _list[slotIndex].TryUse(new(user, this, slotIndex));
-        }
-
-        public void ChangeItem(ItemBase item, int slotIndex)
-        {
-            if (_list[slotIndex] != null)
-                _indexByItem.Remove(_list[slotIndex]);
-
-            _indexByItem[item] = slotIndex;
-            _list[slotIndex] = item;
         }
 
         public bool TryGetItem(int itemID, out ItemBase item)
@@ -82,6 +83,8 @@ namespace Whatever.Entities.Items
 
         public void Remove(ItemBase item)
         {
+            if (item == null)
+                return;
             if (_indexByItem.ContainsKey(item) == false)
                 return;
 

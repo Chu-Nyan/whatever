@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Whatever.GameSystems.Stat
 {
@@ -12,6 +13,7 @@ namespace Whatever.GameSystems.Stat
         private readonly float[] _current;
 
         private readonly Resource[] _resources;
+        private readonly HashSet<int> _dirty;
 
         public event Action<float> HpChanged;
 
@@ -30,6 +32,7 @@ namespace Whatever.GameSystems.Stat
             _add = new float[StatCount];
             _multiply = new float[StatCount];
             _current = new float[StatCount];
+            _dirty = new(StatCount);
             _resources = new Resource[((int)ResourceType.Stamina) + 1];
             for (int i = 0; i < _resources.Length; i++)
             {
@@ -49,17 +52,54 @@ namespace Whatever.GameSystems.Stat
 
         public void ApplyModifier(StatModifier modifier)
         {
+            ApplyStat(modifier, +1);
+            Refresh();
+        }
+
+        public void ApplyModifier(StatModifier[] modifiers)
+        {
+            foreach (var item in modifiers)
+                ApplyStat(item, +1);
+
+            Refresh();
+        }
+
+        public void RemoveModifier(StatModifier modifier)
+        {
+            ApplyStat(modifier, -1);
+            Refresh();
+        }
+
+        public void RemoveModifier(StatModifier[] modifiers)
+        {
+            foreach (var item in modifiers)
+                ApplyStat(item, -1);
+
+            Refresh();
+        }
+
+        private void ApplyStat(StatModifier modifier, int sign)
+        {
             int statIndex = (int)modifier.Stat;
+
             if (modifier.Modifier == ModifierType.Add)
             {
-                _add[statIndex] += modifier.Value;
+                _add[statIndex] += modifier.Value * sign;
             }
             else // modifier.Modifier == ModifierType.Multiply
             {
-                _multiply[statIndex] *= modifier.Value;
+                _multiply[statIndex] += modifier.Value * sign;
             }
 
-            _current[statIndex] = Calculate(statIndex, _bases[statIndex]);
+            _dirty.Add(statIndex);
+        }
+
+        private void Refresh()
+        {
+            foreach (var index in _dirty)
+            {
+                _current[index] = Calculate(index);
+            }
         }
 
         public void AddResource(ResourceType type, float value)
@@ -96,9 +136,9 @@ namespace Whatever.GameSystems.Stat
             _resources[(int)ResourceType.Stamina].Set(_current[(int)StatType.Stamina]);
         }
 
-        private float Calculate(int index, float def)
+        private float Calculate(int index)
         {
-            return (def + _add[index]) * _multiply[index];
+            return (_bases[index] + _add[index]) * _multiply[index];
         }
     }
 }

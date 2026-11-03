@@ -18,7 +18,13 @@ namespace Whatever.Entities.Items
 
         public override bool TryUse(UseRequest request)
         {
-            EquipmentInst.IsEquipped = !EquipmentInst.IsEquipped;
+            request.User.EquipmentSys.Equip(this, request.User, out var previous);
+            request.Source.Remove(this);
+
+            if (previous != null)
+            {
+                request.Source.Force(previous, request.SlotIndex);
+            }
             return true;
         }
     }

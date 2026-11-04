@@ -7,25 +7,17 @@ namespace Whatever.UI
 {
     public class HudUI : UIController
     {
+        public enum ButtonType { Setting, Equipment, Inven, Skill, Quest }
         public StatsViewer Stats;
         public QuickSlotUIContent QuickSlot;
-        [SerializeField]
-        private Button EquipmentUIBtn;
-        [SerializeField]
-        private Button SkillUIBtn;
-        [SerializeField]
-        private Button SettingUIBtn;
 
-        public void Awake()
-        {
-            SettingUIBtn.onClick.AddListener(() => Debug.Log("Setting UI"));
-        }
+        [SerializeField]
+        [Header("Order : Setting, Equipment, Inven, Skill, Quest")]
+        private Button[] _gameMenuBtns;
 
-        public void SetupBtn(Action equipment, Action skill, Action setting)
+        public void SetupBtn(ButtonType type, Action callback)
         {
-            EquipmentUIBtn.onClick.AddListener(() => equipment.Invoke());
-            SkillUIBtn.onClick.AddListener(() => skill.Invoke());
-            SettingUIBtn.onClick.AddListener(() => setting.Invoke());
+            _gameMenuBtns[(int)type].onClick.AddListener(() => callback.Invoke());
         }
 
         public override void Show()

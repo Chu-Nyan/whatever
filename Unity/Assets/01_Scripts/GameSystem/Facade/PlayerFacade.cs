@@ -34,6 +34,20 @@ namespace Whatever.Facade
             _mainCam = mainCam;
 
             _hudUI.SetupBtn(OpenInventory, OpenSkillBook, OpenSetting);
+            InitHUD(_hudUI, _gameMenuUI);
+        }
+
+        private void InitHUD(HudUI hud, GameMenuUI gameMenu)
+        {
+            hud.SetupBtn(HudUI.ButtonType.Setting,
+                () =>
+                {
+                    gameMenu.Show();
+                });
+            hud.SetupBtn(HudUI.ButtonType.Inven,
+                () =>
+                    gameMenu.Show();
+                });
         }
 
         public void InitObserverCallbacks()
@@ -42,7 +56,6 @@ namespace Whatever.Facade
             _observer.StatsChanged += RefreshHudUIStats;
         }
 
-        public void CreateCharacter(int id, Vector3 position)
         {
             var player = _factory.CreateCharacter(id, position, "player");
             player.SkillBook.AddSkill(1);

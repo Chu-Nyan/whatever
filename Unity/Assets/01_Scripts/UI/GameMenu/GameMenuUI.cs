@@ -96,6 +96,11 @@ namespace Whatever.UI
             _inventoryContent.Refresh();
         }
 
+        public void ShowSkill()
+        {
+            Debug.Log("not yet"); // TODO : 스킬 기획 완성되면 하기
+        }
+
         public void ShowQuest()
         {
             ShowMainMenu(_questUI);

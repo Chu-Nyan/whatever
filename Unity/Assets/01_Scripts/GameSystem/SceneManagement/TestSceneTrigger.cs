@@ -77,7 +77,9 @@ namespace Whatever.Core
 
         private void CreateFacade()
         {
-            _playerFacade = new(CharacterFactory.Instance, _controller, UIManager.Instance.GetUI<HudUI>(), _persistentContainer, _characterObserver, _topviewCam);
+            var hud = UIManager.Instance.GetUI<HudUI>();
+            var gameMenu = UIManager.Instance.GetUI<GameMenuUI>();
+            _playerFacade = new(CharacterFactory.Instance, _controller, hud, gameMenu, _persistentContainer, _characterObserver, _topviewCam);
         }
 
         private void InitFacade()

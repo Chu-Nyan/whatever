@@ -33,21 +33,39 @@ namespace Whatever.Facade
             _observer = observer;
             _mainCam = mainCam;
 
-            _hudUI.SetupBtn(OpenInventory, OpenSkillBook, OpenSetting);
             InitHUD(_hudUI, _gameMenuUI);
         }
 
         private void InitHUD(HudUI hud, GameMenuUI gameMenu)
         {
-            hud.SetupBtn(HudUI.ButtonType.Setting,
-                () =>
-                {
-                    gameMenu.Show();
-                });
-            hud.SetupBtn(HudUI.ButtonType.Inven,
-                () =>
-                    gameMenu.Show();
-                });
+            hud.SetupBtn(HudUI.ButtonType.Setting, () =>
+            {
+                gameMenu.ShowSetting();
+                gameMenu.Show();
+            });
+            hud.SetupBtn(HudUI.ButtonType.Equipment, () =>
+            {
+                gameMenu.SetPlayerCharacter(_player);
+                gameMenu.ShowEquipment();
+                gameMenu.Show();
+            });
+            hud.SetupBtn(HudUI.ButtonType.Inven, () =>
+            {
+                gameMenu.SetPlayerCarrier(_inven);
+                gameMenu.ShowInventory();
+                gameMenu.Show();
+            });
+            hud.SetupBtn(HudUI.ButtonType.Skill, () =>
+            {
+                gameMenu.SetPlayerCharacter(_player);
+                gameMenu.ShowSkill();
+                gameMenu.Show();
+            });
+            hud.SetupBtn(HudUI.ButtonType.Quest, () =>
+            {
+                gameMenu.ShowQuest();
+                gameMenu.Show();
+            });
         }
 
         public void InitObserverCallbacks()
@@ -56,12 +74,14 @@ namespace Whatever.Facade
             _observer.StatsChanged += RefreshHudUIStats;
         }
 
+        public Character CreateCharacter(int id, Vector3 position)
         {
             var player = _factory.CreateCharacter(id, position, "player");
             player.SkillBook.AddSkill(1);
             player.SkillBook.AddSkill(2);
             BindPlayer(player);
             _player = player;
+            return player;
         }
 
         public void FollowCamera()
@@ -76,21 +96,6 @@ namespace Whatever.Facade
             _observer.SetCharacter(character);
             SetupHudUI(character);
             _gameMenuUI.SetPlayerCharacter(character);
-        }
-
-        private void OpenInventory()
-        {
-            Debug.Log($"{_player.Inventory.Count}");
-        }
-
-        private void OpenSkillBook()
-        {
-            Debug.Log($"{_player.SkillBook.Count}");
-        }
-
-        private void OpenSetting()
-        {
-            Debug.Log($"Open Setting");
         }
 
         private void RefreshHudUIStats(Stats stat)

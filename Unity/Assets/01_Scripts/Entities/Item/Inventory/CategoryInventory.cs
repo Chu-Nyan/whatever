@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Whatever.Entities.Items
 {
     public class CategoryInventory
@@ -5,6 +7,13 @@ namespace Whatever.Entities.Items
         public enum Tap { Bag, Remnant, Material, Misc }
 
         public const int CategoryCapacity = 4;
+        private static readonly Dictionary<ItemCategory, Tap> _tapToCategory = new()
+        {
+            { ItemCategory.Equipment, Tap.Bag },
+            { ItemCategory.Consumable, Tap.Bag },
+            { ItemCategory.Material, Tap.Material },
+            { ItemCategory.Misc, Tap.Misc },
+        };
 
         private readonly Inventory[] _inventories;
 
@@ -17,6 +26,24 @@ namespace Whatever.Entities.Items
             {
                 _inventories[i] = new(capacity);
             }
+        }
+
+        public bool TryAdd(ItemBase item)
+        {
+            var tap = _tapToCategory[item.Def.Category];
+            return _inventories[(int)tap].TryAdd(item);
+        }
+
+        public void Force(ItemBase item, int index)
+        {
+            var tap = _tapToCategory[item.Def.Category];
+            _inventories[(int)tap].Force(item, index);
+        }
+
+        public void Remove(ItemBase item)
+        {
+            var tap = _tapToCategory[item.Def.Category];
+            _inventories[(int)tap].Remove(item);
         }
     }
 }

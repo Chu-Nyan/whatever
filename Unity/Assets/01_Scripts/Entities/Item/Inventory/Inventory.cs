@@ -24,6 +24,11 @@ namespace Whatever.Entities.Items
             _indexByItem = new(capacity);
         }
 
+        public int GetIndex(ItemBase item)
+        {
+            return _indexByItem[item];
+        }
+
         public bool TryAdd(ItemBase item)
         {
             if (CanAdd == false)

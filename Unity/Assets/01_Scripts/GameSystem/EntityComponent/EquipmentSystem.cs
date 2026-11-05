@@ -15,6 +15,11 @@ namespace Whatever.GameSystems.EntityComponent
             _slots = new Equipment[SlotCount];
         }
 
+        public Equipment GetEquipment(int index)
+        {
+            return _slots[index];
+        }
+
         public void Equip(Equipment newItem, Character user, out Equipment previous)
         {
             var slotIndex = (int)newItem.EquipmentDef.Slot;

@@ -33,7 +33,22 @@ namespace Whatever.Facade
             _observer = observer;
             _mainCam = mainCam;
 
+            _inven = new(80);
+            _inven.TryAdd(ItemFactory.Instance.Create(1, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(1, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(1, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(1, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(2, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(2, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(2, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(5, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(5, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(6, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(7, 1));
+            _inven.TryAdd(ItemFactory.Instance.Create(8, 1));
+
             InitHUD(_hudUI, _gameMenuUI);
+            _gameMenuUI.SetPlayerCarrier(_inven);
         }
 
         private void InitHUD(HudUI hud, GameMenuUI gameMenu)

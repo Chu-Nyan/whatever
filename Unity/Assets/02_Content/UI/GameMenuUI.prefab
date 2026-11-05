@@ -5911,7 +5911,7 @@ GameObject:
   - component: {fileID: 808961608488991300}
   - component: {fileID: 5955071513693627649}
   m_Layer: 5
-  m_Name: ItemList
+  m_Name: ItemView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9161,7 +9161,7 @@ MonoBehaviour:
   - {fileID: 7663243898409204336}
   - {fileID: 1759201163916703896}
   - {fileID: 5442207259558578707}
-  _itemList: {fileID: 5955071513693627649}
+  _itemView: {fileID: 5955071513693627649}
 --- !u!1 &4924477757761908411
 GameObject:
   m_ObjectHideFlags: 0

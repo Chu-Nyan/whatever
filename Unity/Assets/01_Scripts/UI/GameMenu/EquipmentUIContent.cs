@@ -1,7 +1,10 @@
 using Chunity.Framework;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Whatever.Entities.Characters;
+using Whatever.Entities.Items;
+using Whatever.GameSystems.EntityComponent;
 
 namespace Whatever.UI
 {
@@ -11,6 +14,7 @@ namespace Whatever.UI
 
         private static readonly string[] _subMenuNameKey = new string[] { "Simple", "Detailed" };
 
+        // View
         [SerializeField]
         private GameObject _detailed;
         private Action[] _showSubMenuActions;
@@ -21,30 +25,49 @@ namespace Whatever.UI
         private int _lastSlot = -1;
 
         [SerializeField]
-        private InfiniteHorizontalScroll _itemList;
+        private InfiniteHorizontalScroll _itemView;
         private ImageButtonView[] _slots;
+
+        // Model
+        private List<Equipment> _scrollBarItem;
+
+        private Character _target;
+        private CategoryInventory _inven;
 
         public override string TitleKey => "Equipment";
         public override string[] SubMenuNameKeys => _subMenuNameKey;
 
         public void Init()
         {
-            _itemList.Init();
+            _scrollBarItem = new(32);
+            _itemView.Init();
             _showSubMenuActions = new Action[2];
             _showSubMenuActions[0] = ShowSimple;
             _showSubMenuActions[1] = ShowDetailed;
             for (int i = 0; i < _equipmentSlots.Length; i++)
             {
                 int index = i;
-                _equipmentSlots[i].Button.onClick.AddListener(() => OnSlotClicked(index));
+                _equipmentSlots[i].Button.onClick.AddListener(() => ClickEquipmentSlot(index));
             }
 
-            _slots = new ImageButtonView[_itemList.Slots.Length];
+            _slots = new ImageButtonView[_itemView.Slots.Length];
             for (int i = 0; i < _slots.Length; i++)
             {
-                _slots[i] = _itemList.Slots[i].GetComponent<ImageButtonView>();
+                int index = i;
+                _slots[i] = _itemView.Slots[i].GetComponent<ImageButtonView>();
+                _slots[i].Button.onClick.AddListener(() => ClickItemViewSlot(index));
             }
-            _itemList.SlotBound += ChangeItemList;
+            _itemView.SlotBound += ChangeItemList;
+        }
+
+        public void SetTarget(Character target)
+        {
+            _target = target;
+        }
+
+        public void SetInven(CategoryInventory inven)
+        {
+            _inven = inven;
         }
 
         public override void ShowSubMenu(int menu)
@@ -57,12 +80,40 @@ namespace Whatever.UI
             }
         }
 
-        public void Refresh(Character character)
+        public void RefreshEquipmetSlot()
         {
-
+            for (int i = 0; i < EquipmentSystem.SlotCount; i++)
+            {
+                var equipment = _target.EquipmentSys.GetEquipment(i);
+                if (equipment == null)
+                {
+                    continue;
+                }
+                _equipmentSlots[i].Image.sprite = equipment.Def.Icon;
+            }
         }
 
-        private void OnSlotClicked(int index)
+        private void RefreshItemScrollBar(int equipmentSlot)
+        {
+            var targetSlot = (EquipmentSlot)equipmentSlot;
+            var inven = _inven[CategoryInventory.Tap.Bag];
+            _scrollBarItem.Clear();
+
+            for (int i = 0; i < inven.List.Length; i++)
+            {
+                if (inven[i] == null)
+                    continue;
+                if (inven[i] is not Equipment item)
+                    continue;
+                if (item.EquipmentDef.Slot != targetSlot)
+                    continue;
+
+                _scrollBarItem.Add(item);
+            }
+            _itemView.Refresh(_scrollBarItem.Count);
+        }
+
+        private void ClickEquipmentSlot(int index)
         {
             bool isNewIndex = _lastSlot != index;
             if (isNewIndex == false)
@@ -70,18 +121,33 @@ namespace Whatever.UI
             else
             {
                 _lastSlot = index;
-                _itemList.Refresh(index * 5);
+                RefreshItemScrollBar(_lastSlot);
             }
+            _itemView.gameObject.SetActive(isNewIndex);
+        }
 
-            _itemList.gameObject.SetActive(isNewIndex);
+        private void ClickItemViewSlot(int slotIndex)
+        {
+            var itemIndex = _itemView.GetItemIndex(slotIndex);
+            var item = _scrollBarItem[itemIndex];
+            var inven = _inven[CategoryInventory.Tap.Bag];
+            var invenSlotIndex = inven.GetIndex(item);
+            var request = new UseRequest(_target, inven, invenSlotIndex);
+
+            if (_scrollBarItem[itemIndex].TryUse(request) == true)
+            {
+                RefreshItemScrollBar(_lastSlot);
+                RefreshEquipmetSlot();
+            }
+            else
+            {
+                // 장비 실패 
+            }
         }
 
         private void ChangeItemList(int slotIndex, int itemIndex)
         {
-            // TODO : 아이템 이미지 교체
-            int step = Mathf.Abs(itemIndex % 50);
-            float brightness = Mathf.Lerp(0.3f, 1f, step / 49f);
-            _slots[slotIndex].Image.color = Color.black * brightness;
+            _slots[slotIndex].Image.sprite = _scrollBarItem[itemIndex].Def.Icon;
         }
 
         public override void SetActive(bool value)
@@ -89,7 +155,7 @@ namespace Whatever.UI
             gameObject.SetActive(value);
             if (value == false)
             {
-                _itemList.gameObject.SetActive(false);
+                _itemView.gameObject.SetActive(false);
             }
         }
 

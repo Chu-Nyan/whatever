@@ -57,10 +57,13 @@ namespace Whatever.UI
         {
             _target = target;
             SetCharacterInventory(0, target.Data.Def.NameKey, target.Inventory);
+            _equipmentUI.SetTarget(target);
+
         }
 
         public void SetPlayerCarrier(CategoryInventory inventory)
         {
+            _equipmentUI.SetInven(inventory);
             _inventoryContent.SetCarrier(inventory);
         }
 
@@ -76,18 +79,20 @@ namespace Whatever.UI
 
         public override void Show()
         {
+            _currentMenu.SetActive(true);
             gameObject.SetActive(true);
         }
 
         public override void Hide()
         {
+            _currentMenu.SetActive(false);
             gameObject.SetActive(false);
         }
 
         public void ShowEquipment()
         {
+            _equipmentUI.RefreshEquipmetSlot();
             ShowMainMenu(_equipmentUI);
-            _equipmentUI.Refresh(_target);
         }
 
         public void ShowInventory()

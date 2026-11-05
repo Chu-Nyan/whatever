@@ -51,6 +51,13 @@ namespace Whatever.Core
             }
 
             var stats = DataBase.ConvertToDictionary<ItemEquipmentStatsDto, StatModifier>("ItemEquipmentStatsData", a => a.ToData());
+            foreach (var item in def)
+            {
+                if (stats.TryGetValue(item.Key, out var bonus) == false)
+                    bonus = StatModifier.Empty;
+
+                item.Value.StatModifiers = bonus;
+            }
             foreach (var item in stats)
             {
                 def[item.Key].StatModifiers = item.Value;

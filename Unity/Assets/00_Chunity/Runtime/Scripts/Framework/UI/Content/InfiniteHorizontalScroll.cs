@@ -13,6 +13,7 @@ namespace Chunity.Framework
         [SerializeField]
         private float _spacing = 5f;
         private int _itemCount;
+        private int _activeSlot;
 
         private int[] _slotItemIndices;
         private float _slotStride;
@@ -38,9 +39,15 @@ namespace Chunity.Framework
             _scrollRect.onValueChanged.AddListener(_ => UpdateSlots());
         }
 
+        public int GetItemIndex(int slotIndex)
+        {
+            return _slotItemIndices[slotIndex];
+        }
+
         public void Refresh(int count)
         {
             _itemCount = count;
+            _activeSlot = Math.Min(_slots.Length, _itemCount);
             _scrollRect.content.sizeDelta = new Vector2(count * _slotStride - _spacing, _scrollRect.content.sizeDelta.y);
             _scrollRect.StopMovement();
             _scrollRect.horizontalNormalizedPosition = 0f;
@@ -57,13 +64,12 @@ namespace Chunity.Framework
 
         private void UpdateSlots()
         {
-            int slotCount = _slots.Length;
             float scrollOffset = -_scrollRect.content.anchoredPosition.x;
-            int firstIndex = Mathf.Clamp(Mathf.FloorToInt(scrollOffset / _slotStride), 0, _itemCount - slotCount);
+            int firstIndex = Mathf.Clamp(Mathf.FloorToInt(scrollOffset / _slotStride), 0, _itemCount - _activeSlot);
 
-            for (int i = 0; i < slotCount; i++)
+            for (int i = 0; i < _itemCount; i++)
             {
-                int itemIndex = firstIndex + ((i - firstIndex) % slotCount + slotCount) % slotCount;
+                int itemIndex = firstIndex + ((i - firstIndex) % _activeSlot + _activeSlot) % _activeSlot;
 
                 _slots[i].anchoredPosition = new Vector2(itemIndex * _slotStride, 0f);
 

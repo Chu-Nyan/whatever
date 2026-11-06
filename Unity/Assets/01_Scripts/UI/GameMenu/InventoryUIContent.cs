@@ -16,6 +16,7 @@ namespace Whatever.UI
 
         private CategoryInventory _carrier;
         private QuickSlotInventory[] _characterInven;
+        private int _infoIndex = -1;
 
         public override string TitleKey => "Inventory";
         public override string[] SubMenuNameKeys => _subMenuNameKeys;
@@ -23,8 +24,20 @@ namespace Whatever.UI
         public void Init()
         {
             _carrierView.Init();
+            for (int i = 0; i < _carrierView.SlotHovering.Length; i++)
+            {
+                _carrierView.SlotHovering[i].Entered += (a, b) => RefreshInfoFromIndex(a);
+                _carrierView.SlotHovering[i].Exited += (a, b) => RefreshInfoFromIndex(a);
+            }
+
             _characterInven = new QuickSlotInventory[3];
             _carrierView.TapChanged += a => RefreshCarrier((CategoryInventory.Tap)a);
+
+            void RefreshInfoFromIndex(int index)
+            {
+                _infoIndex = index;
+                RefreshInfo();
+            }
         }
 
         public void SetCarrier(CategoryInventory inventory)
@@ -46,6 +59,7 @@ namespace Whatever.UI
             _carrierView.RefreshCarrier(_carrier[tap].List);
         }
 
+
         public void RefreshQuickSlot()
         {
             for (int i = 0; i < 3; i++)
@@ -63,15 +77,41 @@ namespace Whatever.UI
             }
         }
 
+        public void RefreshInfo()
+        {
+            if (_infoIndex == -1)
+            {
+                _itemInfo.SetEmpty();
+                return;
+            }
+
+            var tap = (CategoryInventory.Tap)_carrierView.CurrentTap;
+            var item = _carrier[tap][_infoIndex];
+            if (item == null)
+            {
+                _itemInfo.SetEmpty();
+            }
+            else
+            {
+                // TODO : 아이템 모델 추가
+                _itemInfo.Set(null, item.Def.NameKey, item.Def.ToString(), item.Def.DescKey);
+            }
+        }
+
         public void Refresh()
         {
             RefreshCarrier((CategoryInventory.Tap)_carrierView.CurrentTap);
             RefreshQuickSlot();
+            RefreshInfo();
         }
 
         public override void SetActive(bool value)
         {
             gameObject.SetActive(value);
+            if (value == true)
+            {
+                _infoIndex = -1;
+            }
         }
 
         public override void ShowSubMenu(int index)

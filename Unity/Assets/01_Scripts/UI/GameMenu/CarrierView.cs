@@ -16,6 +16,7 @@ namespace Whatever.UI
         private TMP_Text _silver;
         [SerializeField]
         private ImageButtonView[] _slots;
+        public UIHovering[] SlotHovering;
 
         public int CurrentTap;
 
@@ -33,8 +34,10 @@ namespace Whatever.UI
             {
                 var index = i;
                 _slots[i].Button.onClick.AddListener(() => OnSlotClicked(index));
+                SlotHovering[i].ContentID = i;
             }
             _setting.onClick.AddListener(() => ShowSetting());
+
         }
 
         private void ShowSetting()

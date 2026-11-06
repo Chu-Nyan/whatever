@@ -23,6 +23,7 @@ namespace Whatever.Core
         private PlayerCharacterObserver _characterObserver;
         private VCamFollow _topviewCam;
         private PlayerFacade _playerFacade;
+        private PlayerParty _party;
 
         private void Awake()
         {
@@ -53,6 +54,7 @@ namespace Whatever.Core
             _persistentContainer = new();
             _characterObserver = transform.AddComponent<PlayerCharacterObserver>();
             _topviewCam = CameraFactory.Instance.CreateFollow(new(Quaternion.Euler(25f, 0f, 0f), 50, new(0, 12, -8f), new(0, 0, 0), transform, transform));
+            _party = new();
         }
 
         private void InitStatic()
@@ -79,7 +81,7 @@ namespace Whatever.Core
         {
             var hud = UIManager.Instance.GetUI<HudUI>();
             var gameMenu = UIManager.Instance.GetUI<GameMenuUI>();
-            _playerFacade = new(CharacterFactory.Instance, _controller, hud, gameMenu, _persistentContainer, _characterObserver, _topviewCam);
+            _playerFacade = new(CharacterFactory.Instance, _controller, hud, gameMenu, _persistentContainer, _characterObserver, _topviewCam, _party);
         }
 
         private void InitFacade()

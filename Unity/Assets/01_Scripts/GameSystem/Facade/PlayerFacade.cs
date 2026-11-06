@@ -1,7 +1,6 @@
 using Chunity.Framework;
 using UnityEngine;
 using Whatever.Entities.Characters;
-using Whatever.Entities.Items;
 using Whatever.GameSystems;
 using Whatever.GameSystems.Stat;
 using Whatever.ObjectControl;
@@ -19,11 +18,10 @@ namespace Whatever.Facade
         private readonly PlayerCharacterObserver _observer;
         private readonly VCamFollow _mainCam;
 
-        private Character _player;
-        private CategoryInventory _inven;
+        private readonly PlayerParty _party;
         private QuickSlotLoadout _quickslot;
 
-        public PlayerFacade(CharacterFactory factory, ObjectController controller, HudUI hudUI, GameMenuUI gameMenuUI, PersistentDataContainer persistentContainer, PlayerCharacterObserver observer, VCamFollow mainCam)
+        public PlayerFacade(CharacterFactory factory, ObjectController controller, HudUI hudUI, GameMenuUI gameMenuUI, PersistentDataContainer persistentContainer, PlayerCharacterObserver observer, VCamFollow mainCam, PlayerParty party)
         {
             _factory = factory;
             _controller = controller;
@@ -32,23 +30,10 @@ namespace Whatever.Facade
             _persistentContainer = persistentContainer;
             _observer = observer;
             _mainCam = mainCam;
-
-            _inven = new(80);
-            _inven.TryAdd(ItemFactory.Instance.Create(1, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(1, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(1, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(1, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(2, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(2, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(2, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(5, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(5, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(6, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(7, 1));
-            _inven.TryAdd(ItemFactory.Instance.Create(8, 1));
+            _party = party;
 
             InitHUD(_hudUI, _gameMenuUI);
-            _gameMenuUI.SetPlayerCarrier(_inven);
+            _gameMenuUI.SetPlayerCarrier(_party.Storage);
         }
 
         private void InitHUD(HudUI hud, GameMenuUI gameMenu)
@@ -60,19 +45,19 @@ namespace Whatever.Facade
             });
             hud.SetupBtn(HudUI.ButtonType.Equipment, () =>
             {
-                gameMenu.SetPlayerCharacter(_player);
+                gameMenu.SetPlayerCharacter(_party.Player);
                 gameMenu.ShowEquipment();
                 gameMenu.Show();
             });
             hud.SetupBtn(HudUI.ButtonType.Inven, () =>
             {
-                gameMenu.SetPlayerCarrier(_inven);
+                gameMenu.SetPlayerCarrier(_party.Storage);
                 gameMenu.ShowInventory();
                 gameMenu.Show();
             });
             hud.SetupBtn(HudUI.ButtonType.Skill, () =>
             {
-                gameMenu.SetPlayerCharacter(_player);
+                gameMenu.SetPlayerCharacter(_party.Player);
                 gameMenu.ShowSkill();
                 gameMenu.Show();
             });
@@ -95,13 +80,13 @@ namespace Whatever.Facade
             player.SkillBook.AddSkill(1);
             player.SkillBook.AddSkill(2);
             BindPlayer(player);
-            _player = player;
+            _party.Members[(int)PlayerParty.Member.Player] = player;
             return player;
         }
 
         public void FollowCamera()
         {
-            _mainCam.SetThirdPersonTarget(_player.transform);
+            _mainCam.SetThirdPersonTarget(_party.Player.transform);
         }
 
         public void BindPlayer(Character character)

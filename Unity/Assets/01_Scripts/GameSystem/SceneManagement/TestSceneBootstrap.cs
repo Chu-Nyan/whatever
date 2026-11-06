@@ -13,7 +13,7 @@ using Whatever.UI;
 namespace Whatever.Core
 {
     [DefaultExecutionOrder(1)]
-    public class TestSceneTrigger : MonoBehaviour
+    public class TestSceneBootstrap : MonoBehaviour
     {
         [SerializeField]
         private EngineSetting _engineSetting;
@@ -64,17 +64,6 @@ namespace Whatever.Core
 
         private void InitInstance()
         {
-            var inven = new QuickSlotInventory(2, 8);
-            inven.Inventory.TryAdd(ItemFactory.Instance.Create(1, 1));
-            inven.Inventory.TryAdd(ItemFactory.Instance.Create(2, 1));
-            inven.QuickSlot.TryAdd(ItemFactory.Instance.Create(3, 10));
-            inven.QuickSlot.TryAdd(ItemFactory.Instance.Create(4, 10));
-
-            var loadout = new QuickSlotLoadout();
-            loadout.CopySlot(new int[] { 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4 });
-
-            _persistentContainer.SaveQuickSlotInventory("player", inven);
-            _persistentContainer.SaveQuickSlotLoadout("player", loadout);
         }
 
         private void CreateFacade()
@@ -91,34 +80,32 @@ namespace Whatever.Core
 
         private void GameStart()
         {
-            _playerFacade.CreateCharacter(1, new Vector3(5, 0, 5));
-            _playerFacade.FollowCamera();
-            for (int i = 0; i < 4; i++)
+            var inven = new QuickSlotInventory(2, 8);
+            inven.Inventory.TryAdd(ItemFactory.Instance.Create(1, 1));
+            inven.Inventory.TryAdd(ItemFactory.Instance.Create(2, 1));
+            inven.QuickSlot.TryAdd(ItemFactory.Instance.Create(3, 10));
+            inven.QuickSlot.TryAdd(ItemFactory.Instance.Create(4, 10));
+
+            _party.Storage.TryAdd(ItemFactory.Instance.Create(1, 1));
+            _party.Storage.TryAdd(ItemFactory.Instance.Create(2, 1));
+            _party.Storage.TryAdd(ItemFactory.Instance.Create(3, 1));
+            _party.Storage.TryAdd(ItemFactory.Instance.Create(4, 1));
+            _party.Storage.TryAdd(ItemFactory.Instance.Create(5, 1));
+            _party.Storage.TryAdd(ItemFactory.Instance.Create(6, 1));
+            _party.Storage.TryAdd(ItemFactory.Instance.Create(7, 1));
+            _party.Storage.TryAdd(ItemFactory.Instance.Create(8, 1));
+            var loadout = new QuickSlotLoadout();
+            loadout.CopySlot(new int[] { 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4 });
+            _persistentContainer.SaveQuickSlotInventory("player", inven);
+            _persistentContainer.SaveQuickSlotLoadout("player", loadout);
+
+
+            var request = new GameStartRequest
             {
-                CharacterFactory.Instance.CreateCharacter(2, new Vector3(3 + (i * 2), 0, 8));
-                CharacterFactory.Instance.CreateCharacter(3, new Vector3(3 + (i * 2), 0, 2));
-            }
+                PlayerFacade = _playerFacade
+            };
 
-            //var Stats = new Stats();
-            //Stats.SetupBase(DataBase.Instance.CharacterRepo.DefinitionData[2].Stats);
-            //Stats.AddResource(ResourceType.Health, +1);
-            //Stats.AddResource(ResourceType.Health, -1);
-            //Stats.AddResource(ResourceType.Mana, +1);
-            //Stats.AddResource(ResourceType.Mana, -1);
-            //Stats.AddResource(ResourceType.Stamina, -1);
-            //Stats.AddResource(ResourceType.Stamina, +1);
-            //var midifier = new StatModifier();
-            //midifier.Stat = StatType.Health;
-            //midifier.Value = 10;
-            //Stats.ApplyModifier(midifier);
-            TempUIFacade();
-
-        }
-
-        private void TempUIFacade()
-        {
-            UIManager.Instance.GetUI<HudUI>().Show();
+            new GameRunner().RunTestScene(request);
         }
     }
-
 }

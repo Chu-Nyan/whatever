@@ -45,7 +45,7 @@ namespace Whatever.GameSystems.Entity
             var stats = user.Data.StatIns;
 
             stats.ApplyModifier(item.EquipmentDef.DefaultStats);
-            stats.ApplyModifier(item.EquipmentDef.StatModifiers);
+            stats.ApplyModifier(item.EquipmentDef.BonusStats);
         }
 
         private void RemoveStats(Equipment item, Character user)
@@ -53,7 +53,7 @@ namespace Whatever.GameSystems.Entity
             var stats = user.Data.StatIns;
 
             stats.RemoveModifier(item.EquipmentDef.DefaultStats);
-            stats.RemoveModifier(item.EquipmentDef.StatModifiers);
+            stats.RemoveModifier(item.EquipmentDef.BonusStats);
         }
     }
 }

@@ -18,17 +18,17 @@ namespace Whatever.Core
 
         public SkillRepository()
         {
-            _timers = DataBase.ConvertToData<SkillEffectTimerDto, EffectTimerData>("SkillEffectTimerData", a => a.ToData());
-            _areas = DataBase.ConvertToData<SkillEffectAreaDto, EffectAreaData>("SkillEffectAreaData", a => a.ToData());
-            _dots = DataBase.ConvertToData<SkillEffectDotDto, EffectDotData>("SkillEffectDotData", a => a.ToData());
-            _instants = DataBase.ConvertToData<SkillEffectInstantDto, EffectInstantData>("SkillEffectInstantData", a => a.ToData());
-            _hitboxesData = DataBase.ConvertToArray<SkillHitboxDto, ShapeParam>("SkillHitboxData", a => a.ToData());
+            _timers = DataBase.DeserializeToData<SkillEffectTimerDto, EffectTimerData>("SkillEffectTimerData", a => a.ToData());
+            _areas = DataBase.DeserializeToData<SkillEffectAreaDto, EffectAreaData>("SkillEffectAreaData", a => a.ToData());
+            _dots = DataBase.DeserializeToData<SkillEffectDotDto, EffectDotData>("SkillEffectDotData", a => a.ToData());
+            _instants = DataBase.DeserializeToData<SkillEffectInstantDto, EffectInstantData>("SkillEffectInstantData", a => a.ToData());
+            _hitboxesData = DataBase.DeserializeToArray<SkillHitboxDto, ShapeParam>("SkillHitboxData", a => a.ToData());
 
-            EffectData = DataBase.ConvertToArray<SkillEffectDto, IEffectData>("SkillEffectData", a => GetEffectData(a.EffectType, a.EffectID));
-            _sequenceDatas = DataBase.ConvertToArray<SkillSequenceDto, SequenceData>("SkillSequenceData", a => a.ToData(_hitboxesData[a.HitboxID], EffectData[a.EffectID]));
-            Skills = DataBase.ConvertToData<SkillBaseDto, SkillBaseData>("SkillBaseData", a => a.ToData(_sequenceDatas[a.CollisionSequenceID]));
+            EffectData = DataBase.DeserializeToArray<SkillEffectDto, IEffectData>("SkillEffectData", a => GetEffectData(a.EffectType, a.EffectID));
+            _sequenceDatas = DataBase.DeserializeToArray<SkillSequenceDto, SequenceData>("SkillSequenceData", a => a.ToData(_hitboxesData[a.HitboxID], EffectData[a.EffectID]));
+            Skills = DataBase.DeserializeToData<SkillBaseDto, SkillBaseData>("SkillBaseData", a => a.ToData(_sequenceDatas[a.CollisionSequenceID]));
 
-            SkillSet = DataBase.ConvertToArray<SkillSetDto, int>("SkillSetData", a => a.SkillID);
+            SkillSet = DataBase.DeserializeToArray<SkillSetDto, int>("SkillSetData", a => a.SkillID);
         }
 
         private IEffectData GetEffectData(EffectType type, int id)

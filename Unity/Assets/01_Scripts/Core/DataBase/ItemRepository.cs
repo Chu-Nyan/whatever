@@ -24,7 +24,7 @@ namespace Whatever.Core
 
         private ItemDefinitionData[] LoadItemDef()
         {
-            var def = DataBase.ConvertToData<ItemBaseDto, ItemDefinitionData>("ItemBaseData", a => a.ToData());
+            var def = DataBase.DeserializeToData<ItemBaseDto, ItemDefinitionData>("ItemBaseData", a => a.ToData());
             var iconSprite = AssetManager.LoadAssetSync<SpriteAtlas>("ItemIcon");
             for (int i = 1; i < def.Length; i++)
             {
@@ -50,17 +50,17 @@ namespace Whatever.Core
                 def[item.ID].DefaultStats = item.ToModifier();
             }
 
-            var stats = DataBase.ConvertToDictionary<ItemEquipmentStatsDto, StatModifier>("ItemEquipmentStatsData", a => a.ToData());
+            var stats = DataBase.DeserializeToDictionaryArr<ItemEquipmentStatsDto, StatModifier>("ItemEquipmentStatsData", a => a.ToData());
             foreach (var item in def)
             {
                 if (stats.TryGetValue(item.Key, out var bonus) == false)
                     bonus = StatModifier.Empty;
 
-                item.Value.StatModifiers = bonus;
+                item.Value.BonusStats = bonus;
             }
             foreach (var item in stats)
             {
-                def[item.Key].StatModifiers = item.Value;
+                def[item.Key].BonusStats = item.Value;
             }
 
             return def;

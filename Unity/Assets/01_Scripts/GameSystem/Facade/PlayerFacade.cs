@@ -12,7 +12,7 @@ namespace Whatever.Facade
     {
         private readonly CharacterFactory _factory;
         private readonly ReceiverController _controller;
-        private readonly PersistentDataContainer _persistentContainer;
+        private readonly PersistentContainer _persistentContainer;
         private readonly HudUI _hudUI;
         private readonly GameMenuUI _gameMenuUI;
         private readonly CharacterObserver _observer;
@@ -21,7 +21,7 @@ namespace Whatever.Facade
         private readonly PlayerParty _party;
         private QuickSlotLoadout _quickslot;
 
-        public PlayerFacade(CharacterFactory factory, ReceiverController controller, HudUI hudUI, GameMenuUI gameMenuUI, PersistentDataContainer persistentContainer, CharacterObserver observer, VCamFollow mainCam, PlayerParty party)
+        public PlayerFacade(CharacterFactory factory, ReceiverController controller, HudUI hudUI, GameMenuUI gameMenuUI, PersistentContainer persistentContainer, CharacterObserver observer, VCamFollow mainCam, PlayerParty party)
         {
             _factory = factory;
             _controller = controller;

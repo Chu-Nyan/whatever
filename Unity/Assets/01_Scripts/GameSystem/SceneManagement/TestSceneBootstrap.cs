@@ -19,7 +19,7 @@ namespace Whatever.Core
         private EngineSetting _engineSetting;
 
         private ReceiverController _controller;
-        private PersistentDataContainer _persistentContainer;
+        private PersistentContainer _persistentContainer;
         private CharacterObserver _characterObserver;
         private VCamFollow _topviewCam;
         private PlayerFacade _playerFacade;

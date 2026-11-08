@@ -12,14 +12,14 @@ namespace Whatever.Entities.Characters
         public const string Asset_Character = "Character";
 
         private readonly ObjectPooling<Character> _pool;
-        private PersistentDataContainer _persistentContainer;
+        private PersistentContainer _persistentContainer;
 
         public CharacterFactory()
         {
             _pool = new(() => AssetManager.InstantiateAssetSync<Character>(Asset_Character));
         }
 
-        public void Init(PersistentDataContainer persistentContainer)
+        public void Init(PersistentContainer persistentContainer)
         {
             _persistentContainer = persistentContainer;
         }

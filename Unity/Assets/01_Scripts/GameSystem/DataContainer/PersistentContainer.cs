@@ -5,13 +5,13 @@ using Whatever.ObjectControl;
 
 namespace Whatever.GameSystems
 {
-    public class PersistentDataContainer
+    public class PersistentContainer
     {
         private readonly Dictionary<string, CategoryInventory> _categoryInvenByKey;
         private readonly Dictionary<string, Inventory> _quickSlotInvenByKey;
         private readonly Dictionary<string, QuickSlotLoadout> _quickSlotByKey;
 
-        public PersistentDataContainer()
+        public PersistentContainer()
         {
             _categoryInvenByKey = new();
             _quickSlotInvenByKey = new();

@@ -33,7 +33,7 @@ namespace Whatever.Core
             return result;
         }
 
-        public static K[] ConvertToData<T, K>(string path, Func<T, K> toData) where T : IHasKey
+        public static K[] DeserializeToData<T, K>(string path, Func<T, K> toData) where T : IHasKey
         {
             var dtos = JsonHelper.DeserializeObject<T>(path);
             return ConvertToData(dtos, toData);
@@ -67,13 +67,13 @@ namespace Whatever.Core
 
             return result;
         }
-        public static K[][] ConvertToArray<T, K>(string path, Func<T, K> converter) where T : IHasKey
+        public static K[][] DeserializeToArray<T, K>(string path, Func<T, K> converter) where T : IHasKey
         {
             var dtos = JsonHelper.DeserializeObject<T>(path);
             return ConvertToArray(dtos, converter);
         }
 
-        public static Dictionary<int, K[]> ConvertToDictionary<T, K>(T[] dtos, Func<T, K> converter) where T : IHasKey
+        public static Dictionary<int, K[]> ConvertToDictionaryArr<T, K>(T[] dtos, Func<T, K> converter) where T : IHasKey
         {
             var result = new Dictionary<int, K[]>();
 
@@ -102,10 +102,10 @@ namespace Whatever.Core
             return result;
         }
 
-        public static Dictionary<int, K[]> ConvertToDictionary<T, K>(string path, Func<T, K> converter) where T : IHasKey
+        public static Dictionary<int, K[]> DeserializeToDictionaryArr<T, K>(string path, Func<T, K> converter) where T : IHasKey
         {
             var dtos = JsonHelper.DeserializeObject<T>(path);
-            return ConvertToDictionary(dtos, converter);
+            return ConvertToDictionaryArr(dtos, converter);
         }
 
         public static Dictionary<int, K> DeserializeToDictionary<T, K>(string path, Func<T, K> converter) where T : IHasKey

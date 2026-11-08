@@ -8,7 +8,7 @@ namespace Whatever.Entities.Items
         public int ID;
         public EquipmentSlot Slot;
         public StatModifier[] DefaultStats;
-        public StatModifier[] StatModifiers;
+        public StatModifier[] BonusStats;
         public int SocketCount;
 
         public KeyValuePair<MaterialType, int>[] CraftingMaterials;

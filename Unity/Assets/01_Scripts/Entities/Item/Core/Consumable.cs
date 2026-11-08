@@ -1,6 +1,6 @@
 using UnityEngine;
 using Whatever.Core;
-using Whatever.Entities.Skill;
+using Whatever.Entities.Effect;
 using Whatever.GameSystems.Entity;
 
 namespace Whatever.Entities.Items
@@ -28,9 +28,9 @@ namespace Whatever.Entities.Items
             if (request.User.CooldownSys.ContainItems(Def.ID) == true)
                 return false;
 
-            var effectData = DataBase.Instance.SkillRepo.EffectData[ConsumableDef.EffectID];
-            var ctx = new EffectContext(1);
-            request.User.CombatSystem.AddEffect(effectData, ctx);
+            var effectData = DataBase.Instance.EffectRepo.Effects[ConsumableDef.EffectID];
+            var eftRequest = new EffectRequest(1);
+            request.User.CombatSystem.AddEffect(effectData, eftRequest);
             request.User.CooldownSys.Set(CooldownSystem.Category.Item, Def.ID, ConsumableDef.Cooldown);
             Inst.Amount -= ConsumableDef.ConsumeStack;
             Debug.Log($"Inst.Amount = " + Inst.Amount);

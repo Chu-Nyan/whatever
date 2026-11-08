@@ -1,12 +1,12 @@
 using UnityEngine;
 using Whatever.GameSystems.Entity;
 
-namespace Whatever.Entities.Skill
+namespace Whatever.Entities.Effect
 {
     public class EffectDot : ISkillEffect
     {
         private EffectDotData _data;
-        private EffectContext _context;
+        private EffectRequest _context;
         private bool _isDone;
         private float _remainInterval;
         private float _remainTick;
@@ -16,7 +16,7 @@ namespace Whatever.Entities.Skill
             get => _isDone;
         }
 
-        public void Setup(EffectDotData data, EffectContext context)
+        public void Setup(EffectDotData data, EffectRequest context)
         {
             _data = data;
             _context = context;

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chunity.DataPipeline.DataTableConverter
   GoogleLoader:
     GoogleSheetID: 1ojmQBCvXK5TKlW2udlV2d20fCiHIF0YDpcipESKKokc
-    LastSync: "2026-10-27 \uC624\uD6C4 12:03:49"
+    LastSync: "2026-11-08 \uC624\uD6C4 2:57:06"
     Export: {fileID: 102900000, guid: f6d90e5d02d8aca4da1133b52bbaf240, type: 3}
   Config:
     _nameRow: 1
@@ -37,31 +37,6 @@ MonoBehaviour:
       ScriptPath: {fileID: 102900000, guid: b744e8c2df11a4145859e62d71ab5959, type: 3}
       JsonPath: {fileID: 102900000, guid: df6094f232a95414391cb945edd147a9, type: 3}
   - key: Skill_Hitbox
-    value:
-      NameSpace: Whatever.Entities.Skill
-      ScriptPath: {fileID: 102900000, guid: b744e8c2df11a4145859e62d71ab5959, type: 3}
-      JsonPath: {fileID: 102900000, guid: df6094f232a95414391cb945edd147a9, type: 3}
-  - key: Skill_Effect
-    value:
-      NameSpace: Whatever.Entities.Skill
-      ScriptPath: {fileID: 102900000, guid: b744e8c2df11a4145859e62d71ab5959, type: 3}
-      JsonPath: {fileID: 102900000, guid: df6094f232a95414391cb945edd147a9, type: 3}
-  - key: Skill_Effect_Area
-    value:
-      NameSpace: Whatever.Entities.Skill
-      ScriptPath: {fileID: 102900000, guid: b744e8c2df11a4145859e62d71ab5959, type: 3}
-      JsonPath: {fileID: 102900000, guid: df6094f232a95414391cb945edd147a9, type: 3}
-  - key: Skill_Effect_Timer
-    value:
-      NameSpace: Whatever.Entities.Skill
-      ScriptPath: {fileID: 102900000, guid: b744e8c2df11a4145859e62d71ab5959, type: 3}
-      JsonPath: {fileID: 102900000, guid: df6094f232a95414391cb945edd147a9, type: 3}
-  - key: Skill_Effect_Instant
-    value:
-      NameSpace: Whatever.Entities.Skill
-      ScriptPath: {fileID: 102900000, guid: b744e8c2df11a4145859e62d71ab5959, type: 3}
-      JsonPath: {fileID: 102900000, guid: df6094f232a95414391cb945edd147a9, type: 3}
-  - key: Skill_Effect_Dot
     value:
       NameSpace: Whatever.Entities.Skill
       ScriptPath: {fileID: 102900000, guid: b744e8c2df11a4145859e62d71ab5959, type: 3}
@@ -121,3 +96,28 @@ MonoBehaviour:
       NameSpace: Whatever.Entities.Characters
       ScriptPath: {fileID: 102900000, guid: 94a875c46a8f2ba4793be932edd2bfb9, type: 3}
       JsonPath: {fileID: 102900000, guid: 1f2382585b0cb49448f9b57f24019c3c, type: 3}
+  - key: Effect_Sequence
+    value:
+      NameSpace: Whatever.Entities.Effect
+      ScriptPath: {fileID: 102900000, guid: 8fb63d66b793612418df733a879a3b53, type: 3}
+      JsonPath: {fileID: 102900000, guid: 1b4156409c359fa44abeebc001743fee, type: 3}
+  - key: Effect_Instant
+    value:
+      NameSpace: Whatever.Entities.Effect
+      ScriptPath: {fileID: 102900000, guid: 8fb63d66b793612418df733a879a3b53, type: 3}
+      JsonPath: {fileID: 102900000, guid: 1b4156409c359fa44abeebc001743fee, type: 3}
+  - key: Effect_Dot
+    value:
+      NameSpace: Whatever.Entities.Effect
+      ScriptPath: {fileID: 102900000, guid: 8fb63d66b793612418df733a879a3b53, type: 3}
+      JsonPath: {fileID: 102900000, guid: 1b4156409c359fa44abeebc001743fee, type: 3}
+  - key: Effect_Area
+    value:
+      NameSpace: Whatever.Entities.Effect
+      ScriptPath: {fileID: 102900000, guid: 8fb63d66b793612418df733a879a3b53, type: 3}
+      JsonPath: {fileID: 102900000, guid: 1b4156409c359fa44abeebc001743fee, type: 3}
+  - key: Effect_Timer
+    value:
+      NameSpace: Whatever.Entities.Effect
+      ScriptPath: {fileID: 102900000, guid: 8fb63d66b793612418df733a879a3b53, type: 3}
+      JsonPath: {fileID: 102900000, guid: 1b4156409c359fa44abeebc001743fee, type: 3}

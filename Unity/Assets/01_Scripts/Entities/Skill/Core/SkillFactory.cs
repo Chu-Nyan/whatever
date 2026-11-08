@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Whatever.Core;
+using Whatever.Entities.Effect;
 using Whatever.GameSystems;
 
 namespace Whatever.Entities.Skill
@@ -17,7 +18,7 @@ namespace Whatever.Entities.Skill
         private readonly ObjectPooling<Projectile> _objectPool;
 
         private readonly List<ISkillEffect> _effectBuffer = new();
-        private readonly Dictionary<EffectType, Func<IEffectData, EffectContext, ISkillEffect>> _generateFuncByProcessType;
+        private readonly Dictionary<EffectType, Func<IEffectData, EffectRequest, ISkillEffect>> _generateFuncByProcessType;
 
 
         public SkillFactory()
@@ -56,7 +57,7 @@ namespace Whatever.Entities.Skill
             return obj;
         }
 
-        public EffectProcess CreateEffects(IEffectData[] effectData, EffectContext ctx)
+        public EffectProcess CreateEffects(IEffectData[] effectData, EffectRequest ctx)
         {
             for (int i = 0; i < effectData.Length; i++)
             {
@@ -71,28 +72,28 @@ namespace Whatever.Entities.Skill
             return effects;
         }
 
-        private ISkillEffect CreateStepInstant(IEffectData effectData, EffectContext ctx)
+        private ISkillEffect CreateStepInstant(IEffectData effectData, EffectRequest ctx)
         {
             var step = new EffectInstant();
             step.Setup((EffectInstantData)effectData, ctx);
             return step;
         }
 
-        private ISkillEffect CreateStepDot(IEffectData effectData, EffectContext ctx)
+        private ISkillEffect CreateStepDot(IEffectData effectData, EffectRequest ctx)
         {
             var step = new EffectDot();
             step.Setup((EffectDotData)effectData, ctx);
             return step;
         }
 
-        private ISkillEffect CreateStepArea(IEffectData effectData, EffectContext ctx)
+        private ISkillEffect CreateStepArea(IEffectData effectData, EffectRequest ctx)
         {
             var step = new EffectArea();
             step.Setup((EffectAreaData)effectData, ctx);
             return step;
         }
 
-        private ISkillEffect CreateStepTimer(IEffectData effectData, EffectContext ctx)
+        private ISkillEffect CreateStepTimer(IEffectData effectData, EffectRequest ctx)
         {
             var step = new EffectTimer();
             step.Setup((EffectTimerData)effectData, ctx);

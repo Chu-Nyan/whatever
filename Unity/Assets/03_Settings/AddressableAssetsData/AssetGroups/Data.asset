@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Data
   m_GUID: 9762485990f4c574e8424149b75ffc0c
   m_SerializeEntries:
+  - m_GUID: 035e83ca87bca8a48bb770e21b1c98c6
+    m_Address: EffectTimerData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 07756606df927864e84a6a002b418c5e
     m_Address: ItemEquipmentData
     m_ReadOnly: 0
@@ -37,6 +42,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1cc9bdea31825c645893ae2436c979b2
     m_Address: CharacterDefinitionData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2da5e4d67970f854c8dc163e870eab28
+    m_Address: EffectAreaData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -85,6 +95,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80f8af01fdf63d54b8a4970df880d9b4
+    m_Address: EffectInstantData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f2c90e933d8c10469c01cbd5175d13d
     m_Address: SkillEffectData
     m_ReadOnly: 0
@@ -100,6 +115,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d72228cfb58d6154c8f071e3282e980a
+    m_Address: EffectDotData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dd0df8cbd964ed34ba311af006696210
     m_Address: CharacterStatsData
     m_ReadOnly: 0
@@ -112,6 +132,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eecc1f552f00f6447b0686ec21baa748
     m_Address: ItemConsumableData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f858ee147a798f5419eeef0f39df3af6
+    m_Address: EffectSequenceData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

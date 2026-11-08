@@ -12,6 +12,7 @@ namespace Whatever.Core
         public readonly SkillRepository SkillRepo;
         public readonly CharacterRepository CharacterRepo;
         public readonly ItemRepository ItemRepo;
+        public readonly EffectRepository EffectRepo;
 
         public DataBase()
         {
@@ -19,6 +20,9 @@ namespace Whatever.Core
             SkillRepo = new();
             CharacterRepo = new();
             ItemRepo = new();
+            EffectRepo = new();
+
+            SkillRepo.Link(EffectRepo.Effects);
         }
 
         public static K[] ConvertToData<T, K>(T[] dtos, Func<T, K> toData) where T : IHasKey

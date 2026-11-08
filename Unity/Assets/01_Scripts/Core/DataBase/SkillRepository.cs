@@ -1,4 +1,5 @@
 using Chunity.GameSystem.Physics;
+using Whatever.Entities.Effect;
 using Whatever.Entities.Skill;
 
 namespace Whatever.Core
@@ -7,44 +8,26 @@ namespace Whatever.Core
     {
         public readonly SkillBaseData[] Skills;
         public readonly int[][] SkillSet;
-        public readonly IEffectData[][] EffectData;
 
-        private readonly SequenceData[][] _sequenceDatas;
-        private readonly ShapeParam[][] _hitboxesData;
-        private readonly EffectInstantData[] _instants;
-        private readonly EffectDotData[] _dots;
-        private readonly EffectAreaData[] _areas;
-        private readonly EffectTimerData[] _timers;
+        private readonly SkillSequenceData[][] _sequences;
+        private readonly ShapeParam[][] _hitboxes;
 
         public SkillRepository()
         {
-            _timers = DataBase.DeserializeToData<SkillEffectTimerDto, EffectTimerData>("SkillEffectTimerData", a => a.ToData());
-            _areas = DataBase.DeserializeToData<SkillEffectAreaDto, EffectAreaData>("SkillEffectAreaData", a => a.ToData());
-            _dots = DataBase.DeserializeToData<SkillEffectDotDto, EffectDotData>("SkillEffectDotData", a => a.ToData());
-            _instants = DataBase.DeserializeToData<SkillEffectInstantDto, EffectInstantData>("SkillEffectInstantData", a => a.ToData());
-            _hitboxesData = DataBase.DeserializeToArray<SkillHitboxDto, ShapeParam>("SkillHitboxData", a => a.ToData());
-
-            EffectData = DataBase.DeserializeToArray<SkillEffectDto, IEffectData>("SkillEffectData", a => GetEffectData(a.EffectType, a.EffectID));
-            _sequenceDatas = DataBase.DeserializeToArray<SkillSequenceDto, SequenceData>("SkillSequenceData", a => a.ToData(_hitboxesData[a.HitboxID], EffectData[a.EffectID]));
-            Skills = DataBase.DeserializeToData<SkillBaseDto, SkillBaseData>("SkillBaseData", a => a.ToData(_sequenceDatas[a.CollisionSequenceID]));
-
+            _hitboxes = DataBase.DeserializeToArray<SkillHitboxDto, ShapeParam>("SkillHitboxData", a => a.ToData());
+            _sequences = DataBase.DeserializeToArray<SkillSequenceDto, SkillSequenceData>("SkillSequenceData", a => a.ToData(_hitboxes[a.HitboxID]));
+            Skills = DataBase.DeserializeToData<SkillBaseDto, SkillBaseData>("SkillBaseData", a => a.ToData(_sequences[a.CollisionSequenceID]));
             SkillSet = DataBase.DeserializeToArray<SkillSetDto, int>("SkillSetData", a => a.SkillID);
         }
 
-        private IEffectData GetEffectData(EffectType type, int id)
+        public void Link(IEffectData[][] effectDatas)
         {
-            switch (type)
+            for (int i = 1; i < _sequences.Length; i++)
             {
-                case EffectType.Instant:
-                    return _instants[id];
-                case EffectType.Dot:
-                    return _dots[id];
-                case EffectType.Area:
-                    return _areas[id];
-                case EffectType.Timer:
-                    return _timers[id];
-                default:
-                    throw new System.Exception();
+                foreach (var step in _sequences[i])
+                {
+                    step.EffectDatas = effectDatas[step.EffectID];
+                }
             }
         }
     }

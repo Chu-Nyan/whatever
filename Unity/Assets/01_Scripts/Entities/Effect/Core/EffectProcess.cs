@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Whatever.GameSystems.Entity;
 
-namespace Whatever.Entities.Skill
+namespace Whatever.Entities.Effect
 {
     public class EffectProcess
     {

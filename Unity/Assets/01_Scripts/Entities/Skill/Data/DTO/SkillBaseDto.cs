@@ -20,7 +20,7 @@ namespace Whatever.Entities.Skill
             get => ID;
         }
 
-        public SkillBaseData ToData(SequenceData[] SequenceDatas)
+        public SkillBaseData ToData(SkillSequenceData[] SequenceDatas)
         {
             return new SkillBaseData()
             {

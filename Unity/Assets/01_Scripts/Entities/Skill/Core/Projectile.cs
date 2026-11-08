@@ -3,6 +3,7 @@ using Chunity.GameSystem.Physics;
 using Chunity.Utility;
 using System;
 using UnityEngine;
+using Whatever.Entities.Effect;
 
 namespace Whatever.Entities.Skill
 {

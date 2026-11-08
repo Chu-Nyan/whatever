@@ -21,16 +21,16 @@ namespace Whatever.Entities.Skill
             get => ID;
         }
 
-        public SequenceData ToData(ShapeParam[] hotboxes, IEffectData[] effectDatas)
+        public SkillSequenceData ToData(ShapeParam[] hotboxes)
         {
-            return new SequenceData()
+            return new SkillSequenceData()
             {
                 ID = ID,
                 Order = Order,
                 ActiveTime = ActiveTime,
                 Speed = Speed,
                 Hitboxes = hotboxes,
-                EffectDatas = effectDatas
+                EffectID = EffectID
             };
         }
     }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using Whatever.GameSystems.Entity;
 
-namespace Whatever.Entities.Skill
+namespace Whatever.Entities.Effect
 {
     public class EffectTimer : ISkillEffect
     {
@@ -14,7 +14,7 @@ namespace Whatever.Entities.Skill
             get => _isDone;
         }
 
-        public void Setup(EffectTimerData data, EffectContext context)
+        public void Setup(EffectTimerData data, EffectRequest request)
         {
             _data = data;
             _remainTime = _data.Duration;

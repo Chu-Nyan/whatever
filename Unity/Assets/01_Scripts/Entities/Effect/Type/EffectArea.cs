@@ -1,11 +1,11 @@
 using Whatever.GameSystems.Entity;
 
-namespace Whatever.Entities.Skill
+namespace Whatever.Entities.Effect
 {
     public class EffectArea : ISkillEffect
     {
         private EffectAreaData _data;
-        private EffectContext _context;
+        private EffectRequest _context;
         private bool _isDone;
 
         public bool IsDone
@@ -13,7 +13,7 @@ namespace Whatever.Entities.Skill
             get => _isDone;
         }
 
-        public void Setup(EffectAreaData data, EffectContext context)
+        public void Setup(EffectAreaData data, EffectRequest context)
         {
             _data = data;
             _context = context;

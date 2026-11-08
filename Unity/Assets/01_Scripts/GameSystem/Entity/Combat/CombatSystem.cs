@@ -2,6 +2,7 @@ using Chunity.GameSystem.Physics;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Whatever.Entities.Effect;
 using Whatever.Entities.Skill;
 
 namespace Whatever.GameSystems.Entity
@@ -59,9 +60,9 @@ namespace Whatever.GameSystems.Entity
             }
         }
 
-        public void AddEffect(IEffectData[] effect, EffectContext ctx)
+        public void AddEffect(IEffectData[] effect, EffectRequest request)
         {
-            _skillEffects.Add(SkillFactory.Instance.CreateEffects(effect, ctx));
+            _skillEffects.Add(SkillFactory.Instance.CreateEffects(effect, request));
         }
 
         public void OnNyanCollisionExit(INyanCollisionProvider provider)

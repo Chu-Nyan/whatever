@@ -1,4 +1,4 @@
-namespace Whatever.Entities.Skill
+namespace Whatever.Entities.Effect
 {
     public class EffectDotData : IEffectData
     {

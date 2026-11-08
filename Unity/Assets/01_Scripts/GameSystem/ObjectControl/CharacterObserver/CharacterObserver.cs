@@ -1,11 +1,11 @@
 using System;
 using UnityEngine;
 using Whatever.Entities.Characters;
-using Whatever.GameSystems.Stat;
+using Whatever.GameSystems.Entity;
 
 namespace Whatever.GameSystems
 {
-    public class PlayerCharacterObserver : MonoBehaviour
+    public class CharacterObserver : MonoBehaviour
     {
         private CharacterObserverData _observerData;
         private Character _character;

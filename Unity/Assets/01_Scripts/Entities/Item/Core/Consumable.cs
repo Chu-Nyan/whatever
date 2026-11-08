@@ -1,7 +1,7 @@
 using UnityEngine;
 using Whatever.Core;
 using Whatever.Entities.Skill;
-using Whatever.GameSystems;
+using Whatever.GameSystems.Entity;
 
 namespace Whatever.Entities.Items
 {

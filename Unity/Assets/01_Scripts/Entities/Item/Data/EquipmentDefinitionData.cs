@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Whatever.GameSystems.Stat;
+using Whatever.GameSystems.Entity;
 
 namespace Whatever.Entities.Items
 {

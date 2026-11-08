@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Whatever.GameSystems
+namespace Whatever.GameSystems.Entity
 {
     public class CooldownSystem
     {

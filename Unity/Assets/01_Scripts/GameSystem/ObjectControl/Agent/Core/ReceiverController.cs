@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Whatever.ObjectControl
 {
-    public class ObjectController : MonoBehaviour
+    public class ReceiverController : MonoBehaviour
     {
         private AgentFactory _factory;
         private Dictionary<int, Agent> _agentByReceiverId;

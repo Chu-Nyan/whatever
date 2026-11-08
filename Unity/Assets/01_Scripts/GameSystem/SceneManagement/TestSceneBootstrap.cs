@@ -18,9 +18,9 @@ namespace Whatever.Core
         [SerializeField]
         private EngineSetting _engineSetting;
 
-        private ObjectController _controller;
+        private ReceiverController _controller;
         private PersistentDataContainer _persistentContainer;
-        private PlayerCharacterObserver _characterObserver;
+        private CharacterObserver _characterObserver;
         private VCamFollow _topviewCam;
         private PlayerFacade _playerFacade;
         private PlayerParty _party;
@@ -50,9 +50,9 @@ namespace Whatever.Core
 
         private void CreateInstance()
         {
-            _controller = transform.AddComponent<ObjectController>();
+            _controller = transform.AddComponent<ReceiverController>();
             _persistentContainer = new();
-            _characterObserver = transform.AddComponent<PlayerCharacterObserver>();
+            _characterObserver = transform.AddComponent<CharacterObserver>();
             _topviewCam = CameraFactory.Instance.CreateFollow(new(Quaternion.Euler(25f, 0f, 0f), 50, new(0, 12, -8f), new(0, 0, 0), transform, transform));
             _party = new();
         }

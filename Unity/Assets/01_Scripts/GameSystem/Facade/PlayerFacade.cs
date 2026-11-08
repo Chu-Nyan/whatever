@@ -2,7 +2,7 @@ using Chunity.Framework;
 using UnityEngine;
 using Whatever.Entities.Characters;
 using Whatever.GameSystems;
-using Whatever.GameSystems.Stat;
+using Whatever.GameSystems.Entity;
 using Whatever.ObjectControl;
 using Whatever.UI;
 
@@ -11,17 +11,17 @@ namespace Whatever.Facade
     public class PlayerFacade
     {
         private readonly CharacterFactory _factory;
-        private readonly ObjectController _controller;
+        private readonly ReceiverController _controller;
         private readonly PersistentDataContainer _persistentContainer;
         private readonly HudUI _hudUI;
         private readonly GameMenuUI _gameMenuUI;
-        private readonly PlayerCharacterObserver _observer;
+        private readonly CharacterObserver _observer;
         private readonly VCamFollow _mainCam;
 
         private readonly PlayerParty _party;
         private QuickSlotLoadout _quickslot;
 
-        public PlayerFacade(CharacterFactory factory, ObjectController controller, HudUI hudUI, GameMenuUI gameMenuUI, PersistentDataContainer persistentContainer, PlayerCharacterObserver observer, VCamFollow mainCam, PlayerParty party)
+        public PlayerFacade(CharacterFactory factory, ReceiverController controller, HudUI hudUI, GameMenuUI gameMenuUI, PersistentDataContainer persistentContainer, CharacterObserver observer, VCamFollow mainCam, PlayerParty party)
         {
             _factory = factory;
             _controller = controller;

@@ -7,8 +7,7 @@ using UnityEngine.AI;
 using Whatever.Core;
 using Whatever.Entities.Items;
 using Whatever.GameSystems;
-using Whatever.GameSystems.Combat;
-using Whatever.GameSystems.EntityComponent;
+using Whatever.GameSystems.Entity;
 using Whatever.ObjectControl;
 
 namespace Whatever.Entities.Characters

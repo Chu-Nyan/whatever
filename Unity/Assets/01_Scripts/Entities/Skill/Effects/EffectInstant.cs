@@ -1,5 +1,5 @@
 using UnityEngine;
-using Whatever.GameSystems.Stat;
+using Whatever.GameSystems.Entity;
 
 namespace Whatever.Entities.Skill
 {

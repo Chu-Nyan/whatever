@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Whatever.GameSystems.Stat
+namespace Whatever.GameSystems.Entity
 {
     public class Stats
     {

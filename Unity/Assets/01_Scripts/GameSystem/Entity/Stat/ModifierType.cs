@@ -1,4 +1,4 @@
-namespace Whatever.GameSystems.Stat
+namespace Whatever.GameSystems.Entity
 {
     public enum ModifierType
     {

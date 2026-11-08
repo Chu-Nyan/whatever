@@ -3,7 +3,7 @@ using Chunity.Utility;
 using System.Collections.Generic;
 using UnityEngine.U2D;
 using Whatever.Entities.Items;
-using Whatever.GameSystems.Stat;
+using Whatever.GameSystems.Entity;
 
 namespace Whatever.Core
 {

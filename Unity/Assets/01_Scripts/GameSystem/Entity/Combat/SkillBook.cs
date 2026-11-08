@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Whatever.Entities.Skill;
 
-namespace Whatever.GameSystems.Combat
+namespace Whatever.GameSystems.Entity
 {
     public class SkillBook
     {

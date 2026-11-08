@@ -1,6 +1,6 @@
 // Do not modify the namespace, class name, or Auto generated fields.
 // Modify the Excel Loader instead.
-using Whatever.GameSystems.Stat;
+using Whatever.GameSystems.Entity;
 
 namespace Whatever.Entities.Items
 {

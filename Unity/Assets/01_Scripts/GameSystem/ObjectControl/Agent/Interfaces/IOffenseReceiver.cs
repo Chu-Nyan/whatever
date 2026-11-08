@@ -1,7 +1,6 @@
 using UnityEngine;
 using Whatever.Entities.Items;
-using Whatever.GameSystems;
-using Whatever.GameSystems.Combat;
+using Whatever.GameSystems.Entity;
 
 namespace Whatever.ObjectControl
 {

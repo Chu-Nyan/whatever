@@ -3,9 +3,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Whatever.Entities.Skill;
-using Whatever.GameSystems.Stat;
 
-namespace Whatever.GameSystems.Combat
+namespace Whatever.GameSystems.Entity
 {
     public class CombatSystem : INyanCollisionProvider
     {

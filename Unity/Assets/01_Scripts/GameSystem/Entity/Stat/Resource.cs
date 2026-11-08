@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Whatever.GameSystems.Stat
+namespace Whatever.GameSystems.Entity
 {
     public class Resource
     {

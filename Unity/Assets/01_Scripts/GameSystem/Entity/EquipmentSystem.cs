@@ -2,7 +2,7 @@ using System;
 using Whatever.Entities.Characters;
 using Whatever.Entities.Items;
 
-namespace Whatever.GameSystems.EntityComponent
+namespace Whatever.GameSystems.Entity
 {
     public class EquipmentSystem
     {

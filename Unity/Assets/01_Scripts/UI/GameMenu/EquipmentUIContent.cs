@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Whatever.Entities.Characters;
 using Whatever.Entities.Items;
-using Whatever.GameSystems.EntityComponent;
+using Whatever.GameSystems.Entity;
 
 namespace Whatever.UI
 {

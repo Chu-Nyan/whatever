@@ -34,6 +34,7 @@ namespace Whatever.Facade
 
             InitHUD(_hudUI, _gameMenuUI);
             _gameMenuUI.SetPlayerCarrier(_party.Storage);
+            _gameMenuUI.SetPlayerPartyInventory(_party.Party);
         }
 
         private void InitHUD(HudUI hud, GameMenuUI gameMenu)

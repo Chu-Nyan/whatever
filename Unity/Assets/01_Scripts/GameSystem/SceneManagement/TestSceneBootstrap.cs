@@ -105,7 +105,6 @@ namespace Whatever.Core
             };
 
             new GameRunner().RunTestScene(request);
-            Debug.Log(_party.Player.QuickSlot.Count);
         }
     }
 }

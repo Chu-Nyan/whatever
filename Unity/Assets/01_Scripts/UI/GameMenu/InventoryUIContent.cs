@@ -15,7 +15,9 @@ namespace Whatever.UI
         private ItemInfoView _itemInfo;
 
         private CategoryInventory _carrier;
+        private Inventory _partyInven;
         private Inventory[] _memberInvens;
+        private int _infoInvenIndex = -1; // 0 : carrier, 1 : party, 2~4 : members
         private int _infoIndex = -1;
 
         public override string TitleKey => "Inventory";
@@ -24,18 +26,21 @@ namespace Whatever.UI
         public void Init()
         {
             _carrierView.Init();
-            for (int i = 0; i < _carrierView.SlotHovering.Length; i++)
+            _carrierView.Inventory.RegisterHoverEnteredEvent((a, b) => RefreshInfoFromIndex(0, a));
+            _partyInvenView.PartyInven.RegisterHoverEnteredEvent((a, b) => RefreshInfoFromIndex(1, a));
+            for (int i = 0; i < _partyInvenView.MemberInvens.Length; i++)
             {
-                _carrierView.SlotHovering[i].Entered += (a, b) => RefreshInfoFromIndex(a);
-                _carrierView.SlotHovering[i].Exited += (a, b) => RefreshInfoFromIndex(a);
+                int index = i;
+                _partyInvenView.MemberInvens[i].RegisterHoverEnteredEvent((a, b) => RefreshInfoFromIndex(2 + index, a));
             }
 
             _memberInvens = new Inventory[3];
             _carrierView.TapChanged += a => RefreshCarrier((CategoryInventory.Tap)a);
 
-            void RefreshInfoFromIndex(int index)
+            void RefreshInfoFromIndex(int invenIndex, int itemIndex)
             {
-                _infoIndex = index;
+                _infoInvenIndex = invenIndex;
+                _infoIndex = itemIndex;
                 RefreshInfo();
             }
         }
@@ -43,6 +48,11 @@ namespace Whatever.UI
         public void SetCarrier(CategoryInventory inventory)
         {
             _carrier = inventory;
+        }
+
+        public void SetPartyInventory(Inventory inventory)
+        {
+            _partyInven = inventory;
         }
 
         public void SetCharacterInventory(int index, string name, Inventory inven)
@@ -56,7 +66,7 @@ namespace Whatever.UI
             if (_carrier == null)
                 return;
 
-            _carrierView.RefreshCarrier(_carrier[tap].List);
+            _carrierView.Inventory.Refresh(_carrier[tap].List);
         }
 
 
@@ -85,8 +95,8 @@ namespace Whatever.UI
                 return;
             }
 
-            var tap = (CategoryInventory.Tap)_carrierView.CurrentTap;
-            var item = _carrier[tap][_infoIndex];
+            var item = GetItem(_infoInvenIndex, _infoIndex);
+
             if (item == null)
             {
                 _itemInfo.SetEmpty();
@@ -95,6 +105,33 @@ namespace Whatever.UI
             {
                 // TODO : 아이템 모델 추가
                 _itemInfo.Set(null, item.Def.NameKey, item.Def.ToString(), item.Def.DescKey);
+
+            }
+        }
+
+        private ItemBase GetItem(int invenIndex, int itemIndex)
+        {
+            Inventory inven;
+            if (invenIndex == 0)
+            {
+                inven = _carrier[(CategoryInventory.Tap)_carrierView.CurrentTap];
+            }
+            else if (invenIndex == 1)
+            {
+                inven = _partyInven;
+            }
+            else
+            {
+                inven = _memberInvens[invenIndex - 2];
+            }
+
+            if (inven == null)
+            {
+                return null;
+            }
+            else
+            {
+                return inven[itemIndex];
             }
         }
 

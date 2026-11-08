@@ -67,6 +67,11 @@ namespace Whatever.UI
             _inventoryContent.SetCarrier(inventory);
         }
 
+        public void SetPlayerPartyInventory(Inventory inventory)
+        {
+            _inventoryContent.SetPartyInventory(inventory);
+        }
+
         public void SetPartyMember(int order, string name, Inventory quickSlots)
         {
             _inventoryContent.SetCharacterInventory(order, name, quickSlots);

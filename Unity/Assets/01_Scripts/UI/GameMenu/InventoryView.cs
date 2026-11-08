@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using Whatever.Entities.Items;
 
 namespace Whatever.UI
@@ -28,6 +29,23 @@ namespace Whatever.UI
             for (int i = 0; i < _slots.Length; i++)
             {
                 UIHoverings[i] = _slots[i].GetComponent<UIHovering>();
+                UIHoverings[i].ContentID = i;
+            }
+        }
+
+        public void RegisterHoverEnteredEvent(Action<int, PointerEventData> action)
+        {
+            for (int i = 0; i < UIHoverings.Length; i++)
+            {
+                UIHoverings[i].Entered += action;
+            }
+        }
+
+        public void RegisterHoverExitedEvent(Action<int, PointerEventData> action)
+        {
+            for (int i = 0; i < UIHoverings.Length; i++)
+            {
+                UIHoverings[i].Exited += action;
             }
         }
 

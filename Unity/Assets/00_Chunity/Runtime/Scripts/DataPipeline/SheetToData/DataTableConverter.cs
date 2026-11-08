@@ -130,6 +130,9 @@ namespace Chunity.DataPipeline
                 .Select(a => a.GetType($"{Config.GetScriptFileName($"{sheet.NameSpace}.{sheet.GetPascalCaseName()}")}"))
                 .FirstOrDefault(t => t != null);
 
+            if (type == null)
+                throw new Exception($"{type} is null");
+
             var fieldMap = type.GetFields().ToDictionary(f => f.Name);
             var fieldNames = table.Rows[Config.DBNameRow];
             var datas = new object[table.Rows.Count - Config.DBDataStartedRow];

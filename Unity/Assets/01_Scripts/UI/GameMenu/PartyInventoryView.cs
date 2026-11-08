@@ -1,12 +1,15 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Whatever.UI
 {
-    public class BagPresetView : MonoBehaviour
+    public class PartyInventoryView : MonoBehaviour
     {
-        public BagView[] Bags;
+        public InventoryView PartyInven;
+        public InventoryView[] MemberInvens;
+        public TMP_Text[] MemberNames;
         [SerializeField]
         private Button _reloadBag;
         [SerializeField]
@@ -18,14 +21,10 @@ namespace Whatever.UI
         public event Action PresetReloaded;
         public event Action PresetSaved;
 
-        public void RegisterSlotCallback(Action<int> onQuickSlotClicked, Action<int> onInvenSlotClicked)
+        public void SetActiveMemberInven(bool value, int index)
         {
-            for (int i = 0; i < Bags.Length; i++)
-            {
-
-                Bags[i].QuickslotClicked += onQuickSlotClicked;
-                Bags[i].InventoryClicked += onInvenSlotClicked;
-            }
+            MemberNames[index].gameObject.SetActive(value);
+            MemberNames[index].gameObject.SetActive(value);
         }
     }
 }

@@ -80,11 +80,9 @@ namespace Whatever.Core
 
         private void GameStart()
         {
-            var inven = new QuickSlotInventory(2, 8);
-            inven.Inventory.TryAdd(ItemFactory.Instance.Create(1, 1));
-            inven.Inventory.TryAdd(ItemFactory.Instance.Create(2, 1));
-            inven.QuickSlot.TryAdd(ItemFactory.Instance.Create(3, 10));
-            inven.QuickSlot.TryAdd(ItemFactory.Instance.Create(4, 10));
+            var inven = new Inventory(2);
+            inven.TryAdd(ItemFactory.Instance.Create(3, 10));
+            inven.TryAdd(ItemFactory.Instance.Create(4, 10));
 
             _party.Storage.TryAdd(ItemFactory.Instance.Create(1, 1));
             _party.Storage.TryAdd(ItemFactory.Instance.Create(2, 1));
@@ -94,6 +92,7 @@ namespace Whatever.Core
             _party.Storage.TryAdd(ItemFactory.Instance.Create(6, 1));
             _party.Storage.TryAdd(ItemFactory.Instance.Create(7, 1));
             _party.Storage.TryAdd(ItemFactory.Instance.Create(8, 1));
+
             var loadout = new QuickSlotLoadout();
             loadout.CopySlot(new int[] { 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4 });
             _persistentContainer.SaveQuickSlotInventory("player", inven);
@@ -106,6 +105,7 @@ namespace Whatever.Core
             };
 
             new GameRunner().RunTestScene(request);
+            Debug.Log(_party.Player.QuickSlot.Count);
         }
     }
 }

@@ -8,7 +8,7 @@ namespace Whatever.GameSystems
     public class PersistentDataContainer
     {
         private readonly Dictionary<string, CategoryInventory> _categoryInvenByKey;
-        private readonly Dictionary<string, QuickSlotInventory> _quickSlotInvenByKey;
+        private readonly Dictionary<string, Inventory> _quickSlotInvenByKey;
         private readonly Dictionary<string, QuickSlotLoadout> _quickSlotByKey;
 
         public PersistentDataContainer()
@@ -23,9 +23,9 @@ namespace Whatever.GameSystems
             _categoryInvenByKey[key] = inven;
         }
 
-        public void SaveQuickSlotInventory(string key, QuickSlotInventory inven)
+        public void SaveQuickSlotInventory(string key, Inventory quickSlot)
         {
-            _quickSlotInvenByKey[key] = inven;
+            _quickSlotInvenByKey[key] = quickSlot;
         }
 
         public void SaveQuickSlotLoadout(string key, QuickSlotLoadout loadout)
@@ -33,9 +33,9 @@ namespace Whatever.GameSystems
             _quickSlotByKey[key] = loadout;
         }
 
-        public bool TryGetQuickSlotInventory(string key, out QuickSlotInventory inven)
+        public bool TryGetQuickSlot(string key, out Inventory quickSlot)
         {
-            if (_quickSlotInvenByKey.TryGetValue(key, out inven) == false)
+            if (_quickSlotInvenByKey.TryGetValue(key, out quickSlot) == false)
             {
                 Debug.Log($"Key is null.\nKey : {key}");
                 return false;

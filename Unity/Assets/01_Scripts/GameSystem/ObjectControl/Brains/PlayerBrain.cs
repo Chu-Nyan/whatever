@@ -122,7 +122,7 @@ namespace Whatever.ObjectControl
         private void UseItem(int itemSlot)
         {
             // TODO : 캐릭터 추상화
-            _offenseReceiver.Inventory.QuickSlot.TryUse(itemSlot, (Character)_offenseReceiver);
+            _offenseReceiver.QuickSlot.TryUse(itemSlot, (Character)_offenseReceiver);
         }
 
         private void Dodge()

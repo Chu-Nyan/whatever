@@ -6,6 +6,7 @@ namespace Whatever.UI
 {
     public class UIHovering : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
+        [HideInInspector]
         public int ContentID;
         public event Action<int, PointerEventData> Entered;
         public event Action<int, PointerEventData> Exited;

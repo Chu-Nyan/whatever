@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1246928545200793549}
   - component: {fileID: 8750410219065868585}
   - component: {fileID: 4527707634026231141}
+  - component: {fileID: 4170721210145451835}
   m_Layer: 5
   m_Name: ItemSlot
   m_TagString: Untagged
@@ -135,3 +136,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Whatever.UI.ImageButtonView
   Button: {fileID: 8750410219065868585}
   Image: {fileID: 1246928545200793549}
+--- !u!114 &4170721210145451835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1420067075700239083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d3a770a0dbe1144b420d9a4a1bb85b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Whatever.UI.UIHovering
+  ContentID: 0

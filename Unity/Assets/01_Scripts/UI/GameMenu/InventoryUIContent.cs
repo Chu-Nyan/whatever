@@ -10,12 +10,12 @@ namespace Whatever.UI
         [SerializeField]
         private CarrierView _carrierView;
         [SerializeField]
-        private BagPresetView _bagPresetView;
+        private PartyInventoryView _partyInvenView;
         [SerializeField]
         private ItemInfoView _itemInfo;
 
         private CategoryInventory _carrier;
-        private QuickSlotInventory[] _characterInven;
+        private Inventory[] _memberInvens;
         private int _infoIndex = -1;
 
         public override string TitleKey => "Inventory";
@@ -30,7 +30,7 @@ namespace Whatever.UI
                 _carrierView.SlotHovering[i].Exited += (a, b) => RefreshInfoFromIndex(a);
             }
 
-            _characterInven = new QuickSlotInventory[3];
+            _memberInvens = new Inventory[3];
             _carrierView.TapChanged += a => RefreshCarrier((CategoryInventory.Tap)a);
 
             void RefreshInfoFromIndex(int index)
@@ -45,10 +45,10 @@ namespace Whatever.UI
             _carrier = inventory;
         }
 
-        public void SetCharacterInventory(int index, string name, QuickSlotInventory inven)
+        public void SetCharacterInventory(int index, string name, Inventory inven)
         {
-            _characterInven[index] = inven;
-            _bagPresetView.Bags[index].Name.text = name;
+            _memberInvens[index] = inven;
+            _partyInvenView.MemberNames[index].text = name;
         }
 
         public void RefreshCarrier(CategoryInventory.Tap tap)
@@ -64,15 +64,15 @@ namespace Whatever.UI
         {
             for (int i = 0; i < 3; i++)
             {
-                if (_characterInven[i] == null)
+                if (_memberInvens[i] == null)
                 {
-                    _bagPresetView.Bags[i].gameObject.SetActive(false);
+                    _partyInvenView.SetActiveMemberInven(false, i);
                 }
                 else
                 {
-                    _bagPresetView.Bags[i].gameObject.SetActive(true);
-                    var inven = _characterInven[i];
-                    _bagPresetView.Bags[i].RefreshBag(inven.QuickSlot.List, inven.Inventory.List);
+                    _partyInvenView.SetActiveMemberInven(true, i);
+                    var inven = _memberInvens[i];
+                    _partyInvenView.MemberInvens[i].Refresh(inven.List);
                 }
             }
         }

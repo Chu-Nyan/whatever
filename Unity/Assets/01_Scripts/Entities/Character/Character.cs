@@ -29,7 +29,7 @@ namespace Whatever.Entities.Characters
 
         private CharacterData _data;
         private SkillBook _skillBook;
-        private QuickSlotInventory _inventory;
+        private Inventory _quickSlot;
 
         public event Action<Character> Deactivated;
 
@@ -40,7 +40,7 @@ namespace Whatever.Entities.Characters
         public EquipmentSystem EquipmentSys => _equipmentSys;
         public CooldownSystem CooldownSys => _cooldownSys;
         public SkillBook SkillBook => _skillBook;
-        public QuickSlotInventory Inventory => _inventory;
+        public Inventory QuickSlot => _quickSlot;
 
         private void Awake()
         {
@@ -105,10 +105,10 @@ namespace Whatever.Entities.Characters
             }
         }
 
-        public void Setup(CharacterDefinitionData def, QuickSlotInventory inven)
+        public void Setup(CharacterDefinitionData def, Inventory quickSlot)
         {
             _data.Setup(def);
-            _inventory = inven;
+            _quickSlot = quickSlot;
             // TODO : 캐릭터 정보로 바디 충돌체 범위 지정
             _combatSystem.SetBodyShape(new CircleShape());
         }

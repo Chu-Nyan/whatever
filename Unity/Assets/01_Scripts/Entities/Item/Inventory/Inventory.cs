@@ -6,6 +6,7 @@ namespace Whatever.Entities.Items
     public class Inventory
     {
         public const int PlayerCapacity = 80;
+        public static readonly Inventory Empty = new(0);
 
         private readonly ItemBase[] _list;
         private readonly Dictionary<ItemBase, int> _indexByItem;

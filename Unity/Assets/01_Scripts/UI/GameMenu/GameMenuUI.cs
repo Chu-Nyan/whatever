@@ -56,7 +56,7 @@ namespace Whatever.UI
         public void SetPlayerCharacter(Character target)
         {
             _target = target;
-            SetCharacterInventory(0, target.Data.Def.NameKey, target.Inventory);
+            SetPartyMember(0, target.Data.Def.NameKey, target.QuickSlot);
             _equipmentUI.SetTarget(target);
 
         }
@@ -67,9 +67,9 @@ namespace Whatever.UI
             _inventoryContent.SetCarrier(inventory);
         }
 
-        public void SetCharacterInventory(int order, string name, QuickSlotInventory inven)
+        public void SetPartyMember(int order, string name, Inventory quickSlots)
         {
-            _inventoryContent.SetCharacterInventory(order, name, inven);
+            _inventoryContent.SetCharacterInventory(order, name, quickSlots);
         }
 
         public void SetQuestBook(int book)

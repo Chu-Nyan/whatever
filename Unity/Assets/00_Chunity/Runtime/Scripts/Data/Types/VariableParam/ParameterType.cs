@@ -1,4 +1,4 @@
-﻿namespace Chunity.Data
+namespace Chunity.Data
 {
     public enum ParameterType
     {
@@ -8,6 +8,7 @@
         String,
         Vector2,
         Vector3,
-        Script
+        Script,
+        BrainType
     }
 }

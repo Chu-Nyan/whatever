@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -29,6 +29,11 @@ namespace Chunity.Data
         public bool TryGetValue(string key, out VariableParam param)
         {
             return _params.TryGetValue(key, out param);
+        }
+
+        public VariableParam GetValue(string key)
+        {
+            return _params[key];
         }
 
         public void Clear()

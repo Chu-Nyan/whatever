@@ -1,4 +1,5 @@
-﻿using UnityEditor;
+using System;
+using UnityEditor;
 using UnityEngine;
 
 namespace Chunity.Data
@@ -54,6 +55,15 @@ namespace Chunity.Data
                     SerializedProperty script = property.FindPropertyRelative("Script");
                     script.objectReferenceValue =
                         EditorGUI.ObjectField(valueRect, script.objectReferenceValue, typeof(MonoBehaviour), true);
+                    break;
+                default:
+                    SerializedProperty enumValue = property.FindPropertyRelative("IntValue");
+                    string typeName = VariableParam.EnumTypeNames[(ParameterType)type.enumValueIndex];
+                    Type enumType = Type.GetType(typeName);
+                    if (enumType == null || !enumType.IsEnum)
+                        return;
+                    Enum enumClass = (Enum)Enum.ToObject(enumType, enumValue.intValue);
+                    enumValue.intValue = Convert.ToInt32(EditorGUI.EnumPopup(valueRect, enumClass));
                     break;
             }
 

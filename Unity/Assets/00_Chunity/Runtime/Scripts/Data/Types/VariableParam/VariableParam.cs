@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,8 +7,9 @@ namespace Chunity.Data
     [Serializable]
     public class VariableParam
     {
-        public static readonly Dictionary<ParameterType, Type> EnumTypes = new()
+        public static readonly Dictionary<ParameterType, string> EnumTypeNames = new()
         {
+            {ParameterType.BrainType, "Whatever.ObjectControl.BrainType, Assembly-CSharp" }
         };
 
         public ParameterType Type;
@@ -23,6 +24,11 @@ namespace Chunity.Data
         public VariableParam(ParameterType type)
         {
             Type = type;
+        }
+
+        public T ConvertEnum<T>() where T : Enum
+        {
+            return (T)Enum.ToObject(typeof(T), IntValue);
         }
     }
 }

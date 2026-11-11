@@ -6,17 +6,23 @@ namespace Whatever.Facade
     public class PlayerParty
     {
         public enum Member { Player, Second, Third }
-        public readonly CategoryInventory Storage;
-        public readonly Inventory Party;
+
+        public const string StorageKey = "PlayerStorage";
+        public const string BagKey = "PlayerPartyBag";
+        public const int StorageCapacity = 70;
+        public const int BagCapacity = 30;
+
+        public CategoryInventory Storage;
+        public Inventory Party;
         public readonly Character[] Members;
 
         public Character Player => Members[0];
 
         public PlayerParty()
         {
-            Storage = new(70);
-            Party = new(30);
             Members = new Character[3];
+            Storage = new(StorageCapacity);
+            Party = new(BagCapacity);
         }
     }
 }

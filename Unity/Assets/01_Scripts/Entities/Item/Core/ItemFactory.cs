@@ -1,7 +1,9 @@
 using Chunity.Utility;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Whatever.Core;
+using Whatever.GameSystems.Persistence;
 
 namespace Whatever.Entities.Items
 {
@@ -27,6 +29,16 @@ namespace Whatever.Entities.Items
                 default:
                     throw new Exception();
             }
+        }
+
+        public Dictionary<int, ItemBase> Restore(ItemSaveData[] saveDatas)
+        {
+            var dic = new Dictionary<int, ItemBase>(saveDatas.Length);
+            foreach (var item in saveDatas)
+            {
+                dic.Add(item.SaveID, Create(item.ItemID, item.Amount));
+            }
+            return dic;
         }
     }
 }

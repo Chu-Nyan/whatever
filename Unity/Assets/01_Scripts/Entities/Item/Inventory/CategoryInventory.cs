@@ -18,6 +18,7 @@ namespace Whatever.Entities.Items
         private readonly Inventory[] _inventories;
 
         public Inventory this[Tap category] => _inventories[(int)category];
+        public Inventory this[int category] => _inventories[category];
 
         public CategoryInventory(int capacity)
         {

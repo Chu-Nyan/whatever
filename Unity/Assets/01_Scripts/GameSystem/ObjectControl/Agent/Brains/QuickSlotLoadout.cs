@@ -12,6 +12,8 @@ namespace Whatever.ObjectControl
 
         private readonly int[] _idByType;
 
+        public int[] IdByType => _idByType;
+
         public int this[SlotType slot]
         {
             get => _idByType[(int)slot];

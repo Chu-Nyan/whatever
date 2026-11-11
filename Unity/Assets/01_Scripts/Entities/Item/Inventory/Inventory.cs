@@ -5,7 +5,6 @@ namespace Whatever.Entities.Items
 {
     public class Inventory
     {
-        public const int PlayerCapacity = 80;
         public static readonly Inventory Empty = new(0);
 
         private readonly ItemBase[] _list;
@@ -13,9 +12,12 @@ namespace Whatever.Entities.Items
         private int _count;
 
         public ItemBase[] List => _list;
+        public Dictionary<ItemBase, int> IndexByItem => _indexByItem;
         public int Count => _count;
         public bool CanAdd => _count < _list.Length;
         public bool CanAddSlot(int index) => _list[index] == null;
+
+        public int Capacity => _list.Length;
 
         public ItemBase this[int slotIndex] => _list[slotIndex];
 

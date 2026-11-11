@@ -1,8 +1,6 @@
-using Chunity.Framework;
-using UnityEngine;
-using Whatever.Entities.Characters;
+using Chunity.Data;
+using Whatever.Entities.Items;
 using Whatever.Facade;
-using Whatever.UI;
 
 namespace Whatever.Core
 {
@@ -10,19 +8,22 @@ namespace Whatever.Core
     {
         public void RunTestScene(GameStartRequest request)
         {
-            SetPlayer(request.PlayerFacade, 1, new(5, 0, 5));
-            UIManager.Instance.GetUI<HudUI>().Show();
+            RestoreSaveData(request);
+            SetPlayer(request.PlayerFacade, 1, request.SaveData.Player);
 
-            for (int i = 0; i < 4; i++)
-            {
-                CharacterFactory.Instance.CreateCharacter(2, new Vector3(3 + (i * 2), 0, 8));
-                CharacterFactory.Instance.CreateCharacter(3, new Vector3(3 + (i * 2), 0, 2));
-            }
+            request.PlayerFacade.InitHUD();
         }
 
-        private void SetPlayer(PlayerFacade playerFacade, int id, Vector3 pos)
+        private void RestoreSaveData(GameStartRequest request)
         {
-            playerFacade.CreateCharacter(id, pos);
+            var saveData = request.SaveData;
+            var items = ItemFactory.Instance.Restore(saveData.Items);
+            saveData.Persistent.Restore(items, request.PersistentContainer);
+        }
+
+        private void SetPlayer(PlayerFacade playerFacade, int id, Pose2D pose)
+        {
+            playerFacade.CreateCharacter(id, pose);
             playerFacade.FollowCamera();
         }
     }

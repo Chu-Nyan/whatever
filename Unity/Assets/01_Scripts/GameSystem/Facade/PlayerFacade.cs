@@ -1,8 +1,11 @@
+using Chunity.Data;
 using Chunity.Framework;
+using Chunity.Utility;
 using UnityEngine;
 using Whatever.Entities.Characters;
 using Whatever.GameSystems;
 using Whatever.GameSystems.Entity;
+using Whatever.GameSystems.Persistence;
 using Whatever.ObjectControl;
 using Whatever.UI;
 
@@ -31,42 +34,40 @@ namespace Whatever.Facade
             _observer = observer;
             _mainCam = mainCam;
             _party = party;
-
-            InitHUD(_hudUI, _gameMenuUI);
-            _gameMenuUI.SetPlayerCarrier(_party.Storage);
-            _gameMenuUI.SetPlayerPartyInventory(_party.Party);
         }
 
-        private void InitHUD(HudUI hud, GameMenuUI gameMenu)
+        public void InitHUD()
         {
-            hud.SetupBtn(HudUI.ButtonType.Setting, () =>
+            _hudUI.SetupBtn(HudUI.ButtonType.Setting, () =>
             {
-                gameMenu.ShowSetting();
-                gameMenu.Show();
+                _gameMenuUI.ShowSetting();
+                _gameMenuUI.Show();
             });
-            hud.SetupBtn(HudUI.ButtonType.Equipment, () =>
+            _hudUI.SetupBtn(HudUI.ButtonType.Equipment, () =>
             {
-                gameMenu.SetPlayerCharacter(_party.Player);
-                gameMenu.ShowEquipment();
-                gameMenu.Show();
+                _gameMenuUI.SetPlayerCharacter(_party.Player);
+                _gameMenuUI.ShowEquipment();
+                _gameMenuUI.Show();
             });
-            hud.SetupBtn(HudUI.ButtonType.Inven, () =>
+            _hudUI.SetupBtn(HudUI.ButtonType.Inven, () =>
             {
-                gameMenu.SetPlayerCarrier(_party.Storage);
-                gameMenu.ShowInventory();
-                gameMenu.Show();
+                _gameMenuUI.SetPlayerCarrier(_party.Storage);
+                _gameMenuUI.ShowInventory();
+                _gameMenuUI.Show();
             });
-            hud.SetupBtn(HudUI.ButtonType.Skill, () =>
+            _hudUI.SetupBtn(HudUI.ButtonType.Skill, () =>
             {
-                gameMenu.SetPlayerCharacter(_party.Player);
-                gameMenu.ShowSkill();
-                gameMenu.Show();
+                _gameMenuUI.SetPlayerCharacter(_party.Player);
+                _gameMenuUI.ShowSkill();
+                _gameMenuUI.Show();
             });
-            hud.SetupBtn(HudUI.ButtonType.Quest, () =>
+            _hudUI.SetupBtn(HudUI.ButtonType.Quest, () =>
             {
-                gameMenu.ShowQuest();
-                gameMenu.Show();
+                _gameMenuUI.ShowQuest();
+                _gameMenuUI.Show();
             });
+
+            _hudUI.Show();
         }
 
         public void InitObserverCallbacks()
@@ -75,7 +76,7 @@ namespace Whatever.Facade
             _observer.StatsChanged += RefreshHudUIStats;
         }
 
-        public Character CreateCharacter(int id, Vector3 position)
+        public Character CreateCharacter(int id, Vector3 position, Quaternion quaternion)
         {
             var player = _factory.CreateCharacter(id, position, "player");
             player.SkillBook.AddSkill(1);
@@ -85,6 +86,14 @@ namespace Whatever.Facade
             return player;
         }
 
+        public Character CreateCharacter(int id, Pose2D pose)
+        {
+            var pos = pose.Position.ToVector3XZ();
+            var quaternion = new Quaternion();
+            quaternion.eulerAngles = new Vector3(0, pose.EulerY, 0);
+            return CreateCharacter(id, pos, quaternion);
+        }
+
         public void FollowCamera()
         {
             _mainCam.SetThirdPersonTarget(_party.Player.transform);
@@ -92,7 +101,7 @@ namespace Whatever.Facade
 
         public void BindPlayer(Character character)
         {
-            _quickslot = _persistentContainer.GetQuickSlot("player");
+            _quickslot = _persistentContainer.QuickSlotByKey["player"];
             _controller.ConnectPlayerAgent(character, _quickslot);
             _observer.SetCharacter(character);
             SetupHudUI(character);

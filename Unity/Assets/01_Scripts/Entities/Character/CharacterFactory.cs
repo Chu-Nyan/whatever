@@ -3,7 +3,7 @@ using Chunity.Utility;
 using UnityEngine;
 using Whatever.Core;
 using Whatever.Entities.Items;
-using Whatever.GameSystems;
+using Whatever.GameSystems.Persistence;
 
 namespace Whatever.Entities.Characters
 {
@@ -26,7 +26,7 @@ namespace Whatever.Entities.Characters
 
         public Character CreateCharacter(int id, Vector3 pos, string key = null)
         {
-            if (_persistentContainer.TryGetQuickSlot(key, out var inven) == false)
+            if (_persistentContainer.InventoryByKey.TryGetValue(key, out var inven) == false)
                 inven = Inventory.Empty;
 
             var data = DataBase.Instance.CharacterRepo.DefinitionData[id];

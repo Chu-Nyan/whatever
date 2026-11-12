@@ -1,5 +1,4 @@
 using Whatever.Facade;
-using Whatever.GameSystems;
 using Whatever.GameSystems.Persistence;
 
 namespace Whatever.Core
@@ -10,5 +9,6 @@ namespace Whatever.Core
         public PersistentContainer PersistentContainer;
         public PlayerParty Party;
         public PlayerFacade PlayerFacade;
+        public MapFacade MapFacade;
     }
 }

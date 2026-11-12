@@ -1,5 +1,6 @@
 using Chunity.Core;
 using Chunity.Framework;
+using Chunity.Utility;
 using Unity.VisualScripting;
 using UnityEngine;
 using Whatever.Entities.Characters;
@@ -25,6 +26,7 @@ namespace Whatever.Core
         private PlayerFacade _playerFacade;
         private PersistentContainer _container;
         private PlayerParty _party;
+        private MapFacade _mapFacade;
 
         [SerializeField]
         private GameSaveData _saveData;
@@ -65,6 +67,11 @@ namespace Whatever.Core
         private void InitStatic()
         {
             CharacterFactory.Instance.Init(_container);
+            var mapDef = new MapDefinition();
+            mapDef.NameKey = "map.test";
+            mapDef.ID = "Test";
+            mapDef.GenerateData = JsonHelper.Deserialize<MapGeneratedData>(string.Format(MapRepository.GeneratedDataPath, "Test"));
+            DataBase.Instance.MapRepo.Def.Add(mapDef.ID, mapDef);
         }
 
         private void InitInstance()
@@ -78,6 +85,7 @@ namespace Whatever.Core
             var hud = UIManager.Instance.GetUI<HudUI>();
             var gameMenu = UIManager.Instance.GetUI<GameMenuUI>();
             _playerFacade = new(CharacterFactory.Instance, _controller, hud, gameMenu, _container, _characterObserver, _topviewCam, _party);
+            _mapFacade = new(CharacterFactory.Instance, DataBase.Instance.MapRepo);
         }
 
         private void InitFacade()
@@ -93,7 +101,8 @@ namespace Whatever.Core
                 SaveData = _saveData,
                 Party = _party,
                 PlayerFacade = _playerFacade,
-                PersistentContainer = _container
+                PersistentContainer = _container,
+                MapFacade = _mapFacade
             };
 
             new GameRunner().RunTestScene(request);

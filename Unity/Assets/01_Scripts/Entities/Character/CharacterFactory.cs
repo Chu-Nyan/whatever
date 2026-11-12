@@ -24,10 +24,11 @@ namespace Whatever.Entities.Characters
             _persistentContainer = persistentContainer;
         }
 
-        public Character CreateCharacter(int id, Vector3 pos, string key = null)
+        public Character CreateCharacter(int id, Vector3 pos, string key = default)
         {
-            if (_persistentContainer.InventoryByKey.TryGetValue(key, out var inven) == false)
+            if (key == null || _persistentContainer.InventoryByKey.TryGetValue(key, out var inven) == false)
                 inven = Inventory.Empty;
+            Debug.Log(pos);
 
             var data = DataBase.Instance.CharacterRepo.DefinitionData[id];
             var actor = _pool.Dequeue();

@@ -30,6 +30,10 @@ namespace Whatever.GameSystems
 
         private void LateUpdate()
         {
+            if (_character == null)
+                return;
+            // TODO : GameRuntimeState 추가 후 게임플레이 모드일때만 활성화
+
             if (IsStatsChanged(_character.Data.StatIns) == false)
             {
                 _observerData.CaptureStats(_character.Data.StatIns);

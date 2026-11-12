@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chunity.DataPipeline.DataTableConverter
   GoogleLoader:
     GoogleSheetID: 1ojmQBCvXK5TKlW2udlV2d20fCiHIF0YDpcipESKKokc
-    LastSync: "2026-11-08 \uC624\uD6C4 2:57:06"
+    LastSync: "2026-11-12 \uC624\uD6C4 1:39:56"
     Export: {fileID: 102900000, guid: f6d90e5d02d8aca4da1133b52bbaf240, type: 3}
   Config:
     _nameRow: 1
@@ -121,3 +121,8 @@ MonoBehaviour:
       NameSpace: Whatever.Entities.Effect
       ScriptPath: {fileID: 102900000, guid: 8fb63d66b793612418df733a879a3b53, type: 3}
       JsonPath: {fileID: 102900000, guid: 1b4156409c359fa44abeebc001743fee, type: 3}
+  - key: Map_Definition
+    value:
+      NameSpace: Whatever.GameSystems
+      ScriptPath: {fileID: 102900000, guid: 59f6c8cfa82bda047855f1fd6f05b50a, type: 3}
+      JsonPath: {fileID: 102900000, guid: 13bbf7e44dfff6646a6365681e7b0f94, type: 3}

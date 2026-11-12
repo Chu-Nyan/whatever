@@ -25,18 +25,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0cfda8613ff560a4fb2173123b1535aa
-    m_Address: SkillEffectDotData
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 129632a8ebcee4c41bb45b011619c948
     m_Address: SkillBaseData
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1533c53eb2e45b443b0a8cb5ec10a00d
-    m_Address: SkillEffectTimerData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -47,11 +37,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2da5e4d67970f854c8dc163e870eab28
     m_Address: EffectAreaData
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2f7447e91f61bc047b011616cb24799f
-    m_Address: SkillEffectInstantData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -80,13 +65,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6a856ccf85d5dc3468b7fc093d53ec54
-    m_Address: SkillEffectAreaData
+  - m_GUID: 7364b1f8ccf3190468bdfd588fe3053b
+    m_Address: WorldProfile
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7364b1f8ccf3190468bdfd588fe3053b
-    m_Address: WorldProfile
+  - m_GUID: 7a8c3853cf364f14b82fe363c78d968c
+    m_Address: MapTestData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -100,8 +85,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9f2c90e933d8c10469c01cbd5175d13d
-    m_Address: SkillEffectData
+  - m_GUID: 85f39eed0ab17b04a9aad6cec5adcb31
+    m_Address: MapDefinitionData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

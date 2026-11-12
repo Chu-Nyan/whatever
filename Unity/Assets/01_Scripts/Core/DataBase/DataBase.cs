@@ -13,6 +13,7 @@ namespace Whatever.Core
         public readonly CharacterRepository CharacterRepo;
         public readonly ItemRepository ItemRepo;
         public readonly EffectRepository EffectRepo;
+        public readonly MapRepository MapRepo;
 
         public DataBase()
         {
@@ -21,6 +22,7 @@ namespace Whatever.Core
             CharacterRepo = new();
             ItemRepo = new();
             EffectRepo = new();
+            MapRepo = new();
 
             SkillRepo.Link(EffectRepo.Effects);
         }

@@ -1,0 +1,46 @@
+{
+  "MapPoint": {
+    "center": {
+      "Position": {
+        "x": 30.0,
+        "y": 21.7
+      },
+      "EulerY": 0.0
+    }
+  },
+  "Favorites": {
+    "1": "zz"
+  },
+  "Characters": {
+    "1": {
+      "CharacterID": 3,
+      "BrainType": 0,
+      "Position": {
+        "x": 15.6,
+        "y": 0.0,
+        "z": 8.5
+      },
+      "Rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      }
+    },
+    "2": {
+      "CharacterID": 2,
+      "BrainType": 2,
+      "Position": {
+        "x": 27.3,
+        "y": 0.0,
+        "z": 8.5
+      },
+      "Rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      }
+    }
+  }
+}

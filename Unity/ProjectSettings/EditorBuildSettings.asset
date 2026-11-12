@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/02_Content/Scenes/GameScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/02_Content/Scenes/Test.unity
+    guid: ffbb825f6180dd943aa518942eb9b65a
+  - enabled: 1
+    path: Assets/02_Content/Scenes/Debug.unity
+    guid: 336346b560831fc4d905ff340e6ed550
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: d9b3f8d2201d3f5449e8fa8e2d0fc96e, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 64dfbbd7e89e4fd49819c0101dfc4962, type: 3}

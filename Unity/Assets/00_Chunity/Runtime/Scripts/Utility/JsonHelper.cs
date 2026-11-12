@@ -11,5 +11,10 @@ namespace Chunity.Utility
         {
             return JsonConvert.DeserializeObject<T[]>(AssetManager.LoadJson(path), JsonSerializerSettings);
         }
+
+        public static T Deserialize<T>(string path)
+        {
+            return JsonConvert.DeserializeObject<T>(AssetManager.LoadJson(path), JsonSerializerSettings);
+        }
     }
 }

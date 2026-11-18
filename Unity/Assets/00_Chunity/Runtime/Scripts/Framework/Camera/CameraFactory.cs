@@ -1,4 +1,4 @@
-﻿using Chunity.Core;
+using Chunity.Core;
 using Chunity.Utility;
 using System.Collections.Generic;
 using UnityEngine;

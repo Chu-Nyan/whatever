@@ -1,0 +1,62 @@
+[
+  {
+    "Name": "test_000_testcut",
+    "TriggerKey": "",
+    "LockPlayer": true,
+    "BindingIDByTrack": {
+      "Activation Track": 0,
+      "Cinemachine Track": 1,
+      "Activation Track (1)": 2
+    },
+    "UseTypeById": null,
+    "FavoritesById": {
+      "2": "zz"
+    },
+    "PersistentObjects": null,
+    "StaticData": {},
+    "FollowData": {
+      "1": {
+        "Rotation": {
+          "x": 0.162459865,
+          "y": 0.688191,
+          "z": -0.162459865,
+          "w": 0.688191
+        },
+        "FieldOfView": 40.0,
+        "FollowOffset": {
+          "x": -13.08,
+          "y": 6.54,
+          "z": 0.0
+        },
+        "PositionDamping": {
+          "x": 2.0,
+          "y": 2.16,
+          "z": 1.86
+        }
+      }
+    },
+    "TrackingByVCam": {
+      "1": 0
+    },
+    "LookAtByVCam": {
+      "1": 0
+    },
+    "CharacterData": {
+      "0": {
+        "CharacterID": 2,
+        "BrainType": 0,
+        "Position": {
+          "x": 19.9,
+          "y": 0.0,
+          "z": 16.46048
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      }
+    }
+  }
+]

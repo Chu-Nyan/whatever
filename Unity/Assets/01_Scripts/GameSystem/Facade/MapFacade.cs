@@ -44,7 +44,7 @@ namespace Whatever.Facade
             foreach (var item in generateData.Characters)
             {
                 var request = item.Value;
-                generateData.Favorites.TryGetValue(item.Key, out var favoritesID);
+                generateData.RuntimeKey.TryGetValue(item.Key, out var favoritesID);
                 _characterFactory.CreateCharacter(request.CharacterID, request.Position, favoritesID);
             }
         }

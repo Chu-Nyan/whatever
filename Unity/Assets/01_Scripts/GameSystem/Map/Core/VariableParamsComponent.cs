@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Whatever.GameSystems
 {
     [Serializable]
-    public class ObjectMarker : MonoBehaviour
+    public class VariableParamsComponent : MonoBehaviour
     {
         public string GameObjectKey;
         public VariableParams Params;

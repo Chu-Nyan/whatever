@@ -1,18 +1,28 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Chunity.Framework
 {
-    public class VCamStaticData
+    public struct VCamStaticData
     {
         public Vector3 Position;
         public Quaternion Rotation;
-        public float POV;
+        public float FieldOfView;
 
         public VCamStaticData(Vector3 pos, Quaternion rot, float pov)
         {
             Position = pos;
             Rotation = rot;
-            POV = pov;
+            FieldOfView = pov;
+        }
+
+        public static VCamStaticData GetData(VCamStatic cam)
+        {
+            return new()
+            {
+                Position = cam.transform.position,
+                Rotation = cam.transform.rotation,
+                FieldOfView = cam.CinemachineCamera.Lens.FieldOfView
+            };
         }
     }
 }

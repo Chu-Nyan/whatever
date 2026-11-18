@@ -8,13 +8,13 @@
       "EulerY": 0.0
     }
   },
-  "Favorites": {
+  "RuntimeKey": {
     "1": "zz"
   },
   "Characters": {
     "1": {
       "CharacterID": 3,
-      "BrainType": 0,
+      "BrainType": 2,
       "Position": {
         "x": 15.6,
         "y": 0.0,

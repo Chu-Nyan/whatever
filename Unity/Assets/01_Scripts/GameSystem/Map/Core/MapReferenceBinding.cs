@@ -7,7 +7,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Whatever.Core;
 using Whatever.Entities.Characters;
-using Whatever.ObjectControl;
 
 namespace Whatever.GameSystems
 {
@@ -16,7 +15,9 @@ namespace Whatever.GameSystems
         [SerializeField]
         private DefaultAsset _generatorFolder;
         [SerializeField]
-        private Transform _cutsceneTriggerRoot;
+        private Transform _collisionTrigger;
+        [SerializeField]
+        private Transform _characters;
         [SerializeField]
         private Transform _mapPointRoot;
 
@@ -32,19 +33,15 @@ namespace Whatever.GameSystems
             var favorites = new Dictionary<int, string>();
             var characters = new Dictionary<int, CharacterSpawnRequest>();
 
-            foreach (var actor in transform.GetComponentsInChildren<Character>())
+            foreach (var actor in _characters.GetComponentsInChildren<CharacterAuthoring>())
             {
-                if (actor.TryGetComponent<ObjectMarker>(out var marker) == false)
-                    throw new System.Exception($"ObjectMarker can't found, name : {actor.name}");
-
                 sceneObjectID++;
-
-                var id = marker.Params.GetValue("ID").IntValue;
-                var brainType = marker.Params.GetValue("BrainType").ConvertEnum<BrainType>();
+                var id = actor.CharacterID;
+                var brainType = actor.BrainType;
                 var spwanData = new CharacterSpawnRequest(id, brainType, actor.transform.position, actor.transform.rotation);
                 characters.Add(sceneObjectID, spwanData);
-                if (string.IsNullOrEmpty(marker.GameObjectKey) == false)
-                    favorites.Add(sceneObjectID, marker.GameObjectKey);
+                if (string.IsNullOrEmpty(actor.RuntimeKey) == false)
+                    favorites.Add(sceneObjectID, actor.RuntimeKey);
             }
 
             for (int i = 0; i < _mapPointRoot.childCount; i++)
@@ -57,7 +54,7 @@ namespace Whatever.GameSystems
             return new MapGeneratedData
             {
                 MapPoint = mapPoint,
-                Favorites = favorites,
+                RuntimeKey = favorites,
                 Characters = characters
             };
         }

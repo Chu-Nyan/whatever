@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -34,8 +34,6 @@ namespace Chunity.Framework
             _vcam.Lens.FieldOfView = data.FieldOfView;
             _follow.FollowOffset = data.FollowOffset;
             _follow.TrackerSettings.PositionDamping = data.PositionDamping;
-            SetFollowTarget(data.TargetObj);
-            SetLookAtTarget(data.LookAtObj);
         }
 
         public void SetThirdPersonTarget(Transform obj)

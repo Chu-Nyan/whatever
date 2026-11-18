@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -24,7 +24,7 @@ namespace Chunity.Framework
         public void Setup(VCamStaticData data)
         {
             _vcam.transform.SetPositionAndRotation(data.Position, data.Rotation);
-            _vcam.Lens.FieldOfView = data.POV;
+            _vcam.Lens.FieldOfView = data.FieldOfView;
         }
 
         public void SetActive(bool value)

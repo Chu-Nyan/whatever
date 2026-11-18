@@ -1,6 +1,7 @@
 using Chunity.Core;
 using Chunity.Framework;
 using Chunity.Utility;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 using Whatever.Entities.Characters;
@@ -19,6 +20,8 @@ namespace Whatever.Core
     {
         [SerializeField]
         private EngineSetting _engineSetting;
+        [SerializeField]
+        private CinemachineBrain _camearaBrain;
 
         private ReceiverController _controller;
         private CharacterObserver _characterObserver;
@@ -27,6 +30,7 @@ namespace Whatever.Core
         private PersistentContainer _container;
         private PlayerParty _party;
         private MapFacade _mapFacade;
+        private CutscenePlayer _cutscenePlayer;
 
         [SerializeField]
         private GameSaveData _saveData;
@@ -59,9 +63,10 @@ namespace Whatever.Core
         {
             _controller = transform.AddComponent<ReceiverController>();
             _characterObserver = transform.AddComponent<CharacterObserver>();
-            _topviewCam = CameraFactory.Instance.CreateFollow(new(Quaternion.Euler(25f, 0f, 0f), 50, new(0, 12, -8f), new(0, 0, 0), transform, transform));
+            _topviewCam = CameraFactory.Instance.CreateFollow(new(Quaternion.Euler(25f, 0f, 0f), 50, new(0, 12, -8f), new(0, 0, 0)));
             _container = new();
             _party = new();
+            _cutscenePlayer = new();
         }
 
         private void InitStatic()
@@ -78,6 +83,7 @@ namespace Whatever.Core
         {
             _container.CategoryInvenByKey[PlayerParty.StorageKey] = _party.Storage;
             _container.InventoryByKey[PlayerParty.BagKey] = _party.Party;
+            _cutscenePlayer.Init(_camearaBrain);
         }
 
         private void CreateFacade()

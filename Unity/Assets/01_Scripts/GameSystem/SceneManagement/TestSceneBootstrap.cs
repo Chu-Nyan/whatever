@@ -83,7 +83,7 @@ namespace Whatever.Core
         {
             _container.CategoryInvenByKey[PlayerParty.StorageKey] = _party.Storage;
             _container.InventoryByKey[PlayerParty.BagKey] = _party.Party;
-            _cutscenePlayer.Init(_camearaBrain);
+            _cutscenePlayer.Init(_camearaBrain, UIManager.Instance.GetUI<SpeechBubbleUI>());
         }
 
         private void CreateFacade()

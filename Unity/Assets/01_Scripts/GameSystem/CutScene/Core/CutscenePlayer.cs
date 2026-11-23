@@ -5,6 +5,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
+using Whatever.UI;
 
 namespace Whatever.GameSystems
 {
@@ -13,9 +14,10 @@ namespace Whatever.GameSystems
         [SerializeField]
         private PlayableDirector _mainDirector;
         [SerializeField]
-        private CinemachineBrain _cameraBrain;
-        [SerializeField]
         private MarkerReceiver _markerReceiver;
+        [SerializeField]
+        private CinemachineBrain _cameraBrain;
+        private SpeechBubbleUI _bubbleUI;
 
         // Cutscene in progress
         private CutscenePlaybackData _playData;
@@ -37,9 +39,10 @@ namespace Whatever.GameSystems
             _markerReceiver.Init(ShowDialog);
         }
 
-        public void Init(CinemachineBrain brain)
+        public void Init(CinemachineBrain brain, SpeechBubbleUI bubbleUI)
         {
             _cameraBrain = brain;
+            _bubbleUI = bubbleUI;
         }
 
         public void Play(CutscenePlaybackData playData)
@@ -115,16 +118,13 @@ namespace Whatever.GameSystems
         private void ShowDialog(EventMarker marker)
         {
             var id = _playData.CutsceneData.BindingIDByTrack[marker.Target];
-            Debug.Log(id);
-            //if (_objectByActorID[id] is ISpeachable able)
-            //{
-            //    able.Speech(new(0, marker.Action, marker.Time), true);
-            //}
-            //else
-            //{
-            //    var ui = UIManager.Instance.GetUI<SpeechBubbleUI>();
-            //    ui.ShowDialogue(_objectByActorID[id].transform, new(0, marker.Action, marker.Time), true);
-            //}
+            Transform anchor;
+            if (_playData.ObjectByActorID[id] is ISpeakable able)
+                anchor = able.BubbleAnchor;
+            else
+                anchor = _playData.ObjectByActorID[id].transform;
+
+            UIManager.Instance.GetUI<SpeechBubbleUI>().ShowDialogue(anchor, new(0, marker.Action, marker.Time), true);
         }
 
         private void OnTimelineStopped(PlayableDirector director)

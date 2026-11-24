@@ -6,7 +6,6 @@ using UnityEngine;
 using UnityEngine.AI;
 using Whatever.Core;
 using Whatever.Entities.Items;
-using Whatever.GameSystems;
 using Whatever.GameSystems.Entity;
 using Whatever.ObjectControl;
 
@@ -20,6 +19,8 @@ namespace Whatever.Entities.Characters
 
         [SerializeField]
         private NavMeshAgent _nav;
+        [SerializeField]
+        private CharacterAppearance _appearance;
         private CharacterState _state;
         private CharacterStateContext _stateContext;
         private CombatSystem _combatSystem;
@@ -53,7 +54,7 @@ namespace Whatever.Entities.Characters
             _combatSystem = new(_instanceID, BodyMask);
             _equipmentSys = new();
             _cooldownSys = new();
-            _data = new();
+            _data = new(_appearance is HumanAppearance);
             _skillBook = new();
 
             _data.StatIns.HpChanged += (a) => { if (a <= 0) SetActive(false); };
@@ -104,9 +105,9 @@ namespace Whatever.Entities.Characters
             }
         }
 
-        public void Setup(CharacterDefinitionData def, Inventory quickSlot)
+        public void Setup(CharacterDefinitionData def, Inventory quickSlot, IAppearanceData customize)
         {
-            _data.Setup(def);
+            _data.Setup(def, customize);
             _quickSlot = quickSlot;
             // TODO : 캐릭터 정보로 바디 충돌체 범위 지정
             _combatSystem.SetBodyShape(new CircleShape());

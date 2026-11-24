@@ -34,7 +34,7 @@ namespace Whatever.Entities.Characters
             var actor = _pool.Dequeue();
             actor.Deactivated += Release;
             actor.SetPositionWithNavMash(pos);
-            actor.Setup(data, inven);
+            actor.Setup(data, inven, null);
             var skillSet = DataBase.Instance.SkillRepo.SkillSet[data.SkillSetID];
             if (skillSet != null)
             {

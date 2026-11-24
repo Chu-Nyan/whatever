@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1464929518298691034}
   - component: {fileID: 3472935067731283478}
   - component: {fileID: 554005283722960471}
+  - component: {fileID: -3571425482348836034}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -47,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Whatever.Entities.Characters.Character
   _nav: {fileID: 554005283722960471}
+  _appearance: {fileID: -3571425482348836034}
 --- !u!195 &554005283722960471
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -69,6 +71,19 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &-3571425482348836034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3694246392136041639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e22902016090c9346a823ab2e671ae93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Whatever.Entities.Characters.HumanAppearance
+  MeshPart: []
 --- !u!1 &7615575028515989630
 GameObject:
   m_ObjectHideFlags: 0

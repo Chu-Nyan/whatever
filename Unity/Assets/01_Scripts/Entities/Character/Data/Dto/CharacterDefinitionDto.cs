@@ -13,6 +13,7 @@ namespace Whatever.Entities.Characters
         public string DescKey;
         public FactionType Faction;
         public int SkillSetID;
+        public bool IsHuman;
         // </auto-generated>
 
         public int Key => ID;
@@ -25,7 +26,7 @@ namespace Whatever.Entities.Characters
                 NameKey = NameKey,
                 DescKey = DescKey,
                 Faction = Faction,
-                SkillSetID = SkillSetID
+                SkillSetID = SkillSetID,
             };
         }
     }

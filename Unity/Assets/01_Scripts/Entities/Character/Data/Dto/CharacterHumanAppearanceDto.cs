@@ -18,13 +18,13 @@ namespace Whatever.Entities.Characters
 
         public HumanAppearanceData ToData()
         {
-            return new()
-            {
-                Hair = Hair,
-                Eye = Eye,
-                Mouth = Mouth,
-                BodyColor = BodyColor
-            };
+            var data = new HumanAppearanceData();
+            data.Parts[(int)HumanAppearance.Part.Hair] = Hair;
+            data.Parts[(int)HumanAppearance.Part.Eye] = Eye;
+            data.Parts[(int)HumanAppearance.Part.Mouth] = Mouth;
+            data.Parts[(int)HumanAppearance.Part.BodyColor] = BodyColor;
+
+            return data;
         }
     }
 }

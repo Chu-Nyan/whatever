@@ -2,17 +2,19 @@ namespace Whatever.Entities.Characters
 {
     public class HumanAppearanceData : IAppearanceData
     {
-        public int Hair;
-        public int Eye;
-        public int Mouth;
-        public int BodyColor;
+        public int[] Parts;
+
+        public HumanAppearanceData()
+        {
+            Parts = new int[HumanAppearance.PartCount];
+        }
 
         public void Copy(HumanAppearanceData data)
         {
-            Hair = data.Hair;
-            Eye = data.Eye;
-            Mouth = data.Mouth;
-            BodyColor = data.BodyColor;
+            for (int i = 0; i < data.Parts.Length; i++)
+            {
+                Parts[i] = data.Parts[i];
+            }
         }
 
         public void Copy(IAppearanceData data)

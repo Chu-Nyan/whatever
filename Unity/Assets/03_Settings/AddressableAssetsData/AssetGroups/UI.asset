@@ -30,6 +30,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 735d935a8c47a1f4fbc89afcbb07988d
+    m_Address: TermsOfServiceUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2a90f0dc70dcbe4d86c3e7841acb766
+    m_Address: CustomizeUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dbd15c49569d75341bb86992fbba6e99
     m_Address: HudUI
     m_ReadOnly: 0

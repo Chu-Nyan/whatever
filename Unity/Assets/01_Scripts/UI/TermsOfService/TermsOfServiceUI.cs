@@ -1,3 +1,4 @@
+using Chunity.Core;
 using Chunity.Framework;
 using System;
 using UnityEngine;
@@ -5,7 +6,7 @@ using Whatever.GameSystems;
 
 namespace Whatever.UI
 {
-    public class TermsOfServiceUI : UIController
+    public class TermsOfServiceUI : UIController, IInitializable
     {
         [SerializeField]
         private TextButtonView _submitBtn;
@@ -18,7 +19,9 @@ namespace Whatever.UI
 
         public event Action<SignatureData> Submitted;
 
-        private void Awake()
+        public override UIType UIType => UIType.Popup;
+
+        public void Init()
         {
             _declineBtn.Button.onClick.AddListener(Quit);
             _clearBtn.Button.onClick.AddListener(_signaturePad.Clear);

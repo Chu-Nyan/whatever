@@ -10,7 +10,7 @@ using Whatever.Entities.Characters;
 
 namespace Whatever.UI
 {
-    public class CustomizeUI : UIController
+    public class CustomizeUI : UIController, IInitializable
     {
         private ObjectPooling<NameItemsView> _nameitemsPool;
         [SerializeField]
@@ -33,7 +33,9 @@ namespace Whatever.UI
 
         public event Action<HumanAppearanceData> Confirmed;
 
-        private void Awake()
+        public override UIType UIType => UIType.Popup;
+
+        public void Init()
         {
             _nameitemsPool = new
                 (

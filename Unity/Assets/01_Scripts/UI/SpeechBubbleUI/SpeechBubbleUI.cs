@@ -4,13 +4,15 @@ using UnityEngine;
 
 namespace Whatever.UI
 {
-    public class SpeechBubbleUI : UIController
+    public class SpeechBubbleUI : UIController, IInitializable
     {
         [SerializeField]
         private SpeechBubbleUIView _view;
         private SpeechBubbleUIModel _model;
 
-        private void Awake()
+        public override UIType UIType => UIType.Hud;
+
+        public void Init()
         {
             _model = new();
         }

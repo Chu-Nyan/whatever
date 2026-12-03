@@ -15,6 +15,8 @@ namespace Whatever.UI
         [Header("Order : Setting, Equipment, Inven, Skill, Quest")]
         private Button[] _gameMenuBtns;
 
+        public override UIType UIType => UIType.Hud;
+
         public void SetupBtn(ButtonType type, Action callback)
         {
             _gameMenuBtns[(int)type].onClick.AddListener(() => callback.Invoke());

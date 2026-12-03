@@ -1,3 +1,4 @@
+using Chunity.Core;
 using Chunity.Framework;
 using TMPro;
 using UnityEngine;
@@ -7,7 +8,7 @@ using Whatever.Entities.Items;
 
 namespace Whatever.UI
 {
-    public class GameMenuUI : UIController
+    public class GameMenuUI : UIController, IInitializable
     {
         public enum MenuType { Equipment, Inventory, Skills, Quest, Setting }
 
@@ -32,7 +33,9 @@ namespace Whatever.UI
         private MainMenuUIContent _currentMenu;
         private Character _target;
 
-        private void Awake()
+        public override UIType UIType => UIType.Popup;
+
+        public void Init()
         {
             _mainMenuBtns[(int)MenuType.Equipment].onClick.AddListener(() => ShowEquipment());
             _mainMenuBtns[(int)MenuType.Inventory].onClick.AddListener(() => ShowInventory());

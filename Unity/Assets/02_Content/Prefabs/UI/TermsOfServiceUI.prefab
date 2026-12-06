@@ -2546,6 +2546,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dd4e0f596a919841b87fb3eb2710adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Whatever.UI.TermsOfServiceUI
+  Canvas: {fileID: 3758383888380364259}
   _submitBtn: {fileID: 71403908377213880}
   _declineBtn: {fileID: 5594970052110198834}
   _clearBtn: {fileID: 7257723715966139498}

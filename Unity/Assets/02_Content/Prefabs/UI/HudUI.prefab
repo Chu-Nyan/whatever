@@ -2734,6 +2734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3feaa04f540ba2e429edd852c4360007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Whatever.UI.HudUI
+  Canvas: {fileID: 5788974412505384483}
   Stats: {fileID: 2536101796517489610}
   QuickSlot: {fileID: 4953674493637329798}
   _gameMenuBtns:

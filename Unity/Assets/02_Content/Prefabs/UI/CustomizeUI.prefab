@@ -699,6 +699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a14059b20dcbbb4439cbf628093a0d3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Whatever.UI.CustomizeUI
+  Canvas: {fileID: 4039658963835746990}
   _taps:
   - {fileID: 1527721629034784791}
   - {fileID: 1886127064740750118}

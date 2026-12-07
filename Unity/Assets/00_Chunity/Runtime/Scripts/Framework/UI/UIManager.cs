@@ -55,6 +55,8 @@ namespace Chunity.Framework
             var ui = GetUI<T>();
             if (ui.gameObject.activeSelf == true)
                 _sortingOrder[(int)ui.UIType].Remove(ui);
+            else
+                ui.Hidden += HideUI;
 
             ui.Canvas.sortingOrder = GetSortingOrder(ui.UIType);
             _sortingOrder[(int)ui.UIType].Add(ui);
@@ -62,12 +64,9 @@ namespace Chunity.Framework
             return ui;
         }
 
-        public T HideUI<T>() where T : UIController
+        public void HideUI(UIController ui)
         {
-            var ui = GetUI<T>();
             _sortingOrder[(int)ui.UIType].Remove(ui);
-            ui.Hide();
-            return ui;
         }
 
         public int GetSortingOrder(UIType type)

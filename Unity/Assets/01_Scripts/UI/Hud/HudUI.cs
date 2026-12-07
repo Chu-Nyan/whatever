@@ -21,15 +21,5 @@ namespace Whatever.UI
         {
             _gameMenuBtns[(int)type].onClick.AddListener(() => callback.Invoke());
         }
-
-        public override void Show()
-        {
-            gameObject.SetActive(true);
-        }
-
-        public override void Hide()
-        {
-            gameObject.SetActive(false);
-        }
     }
 }

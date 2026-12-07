@@ -28,16 +28,6 @@ namespace Whatever.UI
             _submitBtn.Button.onClick.AddListener(Submit);
         }
 
-        public override void Show()
-        {
-            gameObject.SetActive(true);
-        }
-
-        public override void Hide()
-        {
-            gameObject.SetActive(false);
-        }
-
         private void Submit()
         {
             if (_signaturePad.Data.Strokes.Count <= 0)

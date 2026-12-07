@@ -87,14 +87,14 @@ namespace Whatever.UI
 
         public override void Show()
         {
+            base.Show();
             _currentMenu.SetActive(true);
-            gameObject.SetActive(true);
         }
 
         public override void Hide()
         {
+            base.Show();
             _currentMenu.SetActive(false);
-            gameObject.SetActive(false);
         }
 
         public void ShowEquipment()

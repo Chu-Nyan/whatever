@@ -15,8 +15,8 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: af162eb559a79af469576d39754528d0
   m_SerializeEntries:
-  - m_GUID: b74ab629b9c907f488766ef419da94b9
-    m_Address: UIRoot
+  - m_GUID: 53ae5d024e79dff4997a589fe30d0fe9
+    m_Address: Assets/02_Content/Prefabs/UI/GameLoadUI.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

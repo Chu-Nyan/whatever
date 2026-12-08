@@ -35,6 +35,26 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a1f92ae0676578a4d97b678a9f994c0b
+    m_Address: ProgramTitleBarUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5f9f4a732613744ca271b1f937ed993
+    m_Address: ModalUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b6c6622cd565b3648bfae02930236ba1
+    m_Address: WaitingScreenUI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b74ab629b9c907f488766ef419da94b9
+    m_Address: UIRoot
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d2a90f0dc70dcbe4d86c3e7841acb766
     m_Address: CustomizeUI
     m_ReadOnly: 0

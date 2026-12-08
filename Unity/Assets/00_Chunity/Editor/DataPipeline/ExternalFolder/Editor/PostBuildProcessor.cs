@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -18,7 +18,7 @@ namespace Chunity.DataPipeline
         {
             var outputPath = Path.GetDirectoryName(report.summary.outputPath);
             outputPath = Path.Combine(outputPath, "External_Data");
-            var sourcePath = ExternalFolderHandler.ExternalFolder;
+            var sourcePath = ExternalFile.RootFolder;
 
             CopyFolder(outputPath, sourcePath);
         }

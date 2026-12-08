@@ -3,7 +3,6 @@ using Chunity.DataPipeline;
 using Chunity.Framework;
 using Chunity.GameSystem.Physics;
 using Chunity.Utility;
-using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,10 +26,13 @@ namespace Chunity.Core
             else
                 _root = parent.gameObject;
 
-            _textResource = new();
             new UIManager(setting.UIFilePathFormat);
-            var json = ExternalFolderHandler.GetLanguagesTextFile(setting.Language);
-            _textResource.LoadTexts(JsonConvert.DeserializeObject<Dictionary<string, string>>(json));
+
+            _textResource = new();
+            if (ExternalFile.TryLoadJson<Dictionary<string, string>>(ExternalFile.LanguagesFolder, setting.Language, out var lang) == false)
+                lang = new Dictionary<string, string>();
+
+            _textResource.LoadTexts(lang);
 
             new InputSystem();
             InputSystem.Instance.SetActive(true);
